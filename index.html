@@ -328,6 +328,81 @@ table.t tr:hover td{background:var(--d2)}
 /* TOAST */
 .toast{position:fixed;bottom:24px;right:24px;background:var(--ok);color:#fff;padding:11px 20px;border-radius:9px;font-size:12px;font-weight:500;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;font-family:var(--font)}
 .toast.show{opacity:1}
+/* ═════════ CRM v2 ═════════ */
+.crm-sub{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--br)}
+.crm-tag{display:inline-block;background:rgba(167,139,250,.12);color:#a78bfa;border-radius:4px;padding:1px 6px;font-size:9px;margin:1px 3px 1px 0}
+.crm-src{display:inline-block;background:rgba(55,138,221,.12);color:var(--inf);border-radius:20px;padding:1px 7px;font-size:8px;font-weight:600;margin-left:4px;vertical-align:middle}
+.crm-mini{font-size:9px;color:var(--t3)}
+.crm-lnk{color:var(--gold);text-decoration:none;font-size:10px}
+.crm-lnk:hover{text-decoration:underline}
+.crm-hist{background:var(--d3);border-radius:8px;padding:6px 10px;max-height:160px;overflow-y:auto}
+.crm-hist-row{display:flex;flex-wrap:wrap;gap:6px;font-size:10px;padding:5px 0;border-bottom:1px solid var(--d4);color:var(--t2)}
+.crm-hist-row:last-child{border-bottom:none}
+.crm-hist-d{color:var(--t3);min-width:92px}
+.crm-hist-s{color:var(--t3);width:100%;font-size:9px}
+.crm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.crm-title{font-size:15px;font-weight:700;color:var(--tx)}
+.crm-title small{display:block;font-size:10px;font-weight:400;color:var(--t3);margin-top:2px}
+.crm-btn{background:var(--gold);color:#000;border:none;border-radius:8px;padding:8px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.crm-btn:disabled{opacity:.5;cursor:wait}
+.crm-btn2{background:var(--d3);color:var(--tx);border:1px solid var(--br);border-radius:8px;padding:7px 12px;font-size:11px;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.crm-btn2:hover{border-color:var(--gold);color:var(--gold)}
+.crm-btn-danger{background:none;color:var(--er);border:1px solid rgba(226,75,74,.35);border-radius:8px;padding:7px 12px;font-size:11px;cursor:pointer;font-family:var(--font)}
+.crm-input{background:var(--d3);border:1px solid var(--br);border-radius:8px;padding:7px 10px;color:var(--tx);font-size:11px;font-family:var(--font);outline:none}
+.crm-input:focus{border-color:var(--gold)}
+.crm-kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.crm-col{min-width:228px;max-width:228px;background:var(--sb);border:1px solid var(--br);border-radius:10px;display:flex;flex-direction:column;max-height:calc(100vh - 290px);transition:border-color .15s}
+.crm-col.over{border-color:var(--gold);background:rgba(201,168,76,.05)}
+.crm-col-h{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--br);font-size:11px;font-weight:600;color:var(--tx)}
+.crm-col-n{background:var(--d3);color:var(--t2);border-radius:20px;padding:1px 8px;font-size:10px}
+.crm-col-b{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:7px;min-height:60px}
+.crm-card{background:var(--d3);border:1px solid var(--br);border-radius:8px;padding:9px 10px;cursor:grab;font-size:11px;color:var(--tx);transition:border-color .15s}
+.crm-card:hover{border-color:rgba(201,168,76,.5)}
+.crm-card.dragging{opacity:.4}
+.crm-card-n{font-weight:600;margin-bottom:2px;word-break:break-word}
+.crm-card-f{display:flex;justify-content:space-between;align-items:center;margin-top:7px;gap:6px}
+.crm-plus{background:none;border:1px solid var(--br);color:var(--t2);border-radius:5px;font-size:9px;padding:2px 6px;cursor:pointer;font-family:var(--font)}
+.crm-plus:hover{border-color:var(--gold);color:var(--gold)}
+.crm-empty{font-size:10px;color:var(--t3);text-align:center;padding:10px 0}
+.crm-pill{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:600}
+.crm-pill.on{background:rgba(29,158,117,.14);color:var(--ok)}
+.crm-pill.off{background:var(--d3);color:var(--t3)}
+.crm-pill.err{background:rgba(226,75,74,.14);color:var(--er)}
+.crm-pill.soon{background:rgba(239,159,39,.12);color:var(--wn)}
+.crm-icards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.crm-icard{background:var(--sb);border:1px solid var(--br);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.crm-icard.on{border-color:rgba(29,158,117,.45)}
+.crm-icard-h{display:flex;align-items:center;gap:10px}
+.crm-ilogo{width:38px;height:38px;border-radius:10px;background:var(--d3);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.crm-iname{font-size:13px;font-weight:700;color:var(--tx)}
+.crm-idesc{font-size:10px;color:var(--t3);line-height:1.5}
+.crm-urlbox{display:flex;gap:6px}
+.crm-urlbox input{flex:1;min-width:0;background:var(--d3);border:1px solid var(--br);border-radius:7px;padding:7px 9px;color:var(--t2);font-size:10px;font-family:monospace;outline:none}
+.crm-steps{font-size:10px;color:var(--t2);line-height:1.7;background:var(--d3);border-radius:8px;padding:10px 12px 10px 26px;margin:0}
+.crm-steps b{color:var(--tx)}
+.crm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crm-gen{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.crm-gen label{font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:3px}
+.crm-gen select,.crm-gen input{width:100%}
+.crm-banner{border-radius:9px;padding:10px 14px;font-size:11px;margin-bottom:12px;line-height:1.5}
+.crm-banner.err{background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.3);color:#f08a89}
+.crm-banner.ok{background:rgba(29,158,117,.1);border:1px solid rgba(29,158,117,.3);color:#4fd1a5}
+.crm-banner.warn{background:rgba(239,159,39,.1);border:1px solid rgba(239,159,39,.3);color:var(--wn)}
+.crm-obj{background:var(--sb);border:1px solid var(--br);border-radius:10px;padding:13px 14px}
+.crm-obj-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.crm-obj-n{font-size:11px;font-weight:600;color:var(--tx)}
+.crm-obj-v{font-size:16px;font-weight:700;color:var(--tx)}
+.crm-obj-v small{font-size:10px;color:var(--t3);font-weight:400}
+.crm-bar{height:7px;background:var(--d3);border-radius:10px;overflow:hidden}
+.crm-bar>div{height:100%;background:linear-gradient(90deg,var(--gd),var(--gold));border-radius:10px;transition:width .4s}
+.crm-bar.ok>div{background:linear-gradient(90deg,#085041,var(--ok))}
+.crm-objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.crm-mini-objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:16px}
+.crm-mon{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:10px;color:var(--t3)}
+.crm-mon input{width:80px}
+.crm-pct{width:64px;text-align:right}
+@media(max-width:700px){.crm-gen{grid-template-columns:1fr}.crm-col{min-width:200px;max-width:200px}}
+
 </style>
 </head>
 <body>
@@ -403,13 +478,18 @@ table.t tr:hover td{background:var(--d2)}
   <div style="display:flex;flex:1;overflow:hidden;height:calc(100vh - 50px)">
     <!-- KPI SIDEBAR -->
     <div class="kpi-sidebar">
+      <div id="ksi-holding-wrap" style="display:none"><div class="ksi-section">Holding</div>
+      <div class="ksi-item" onclick="showKpiSec('holding-m',this)" id="ksi-holding">🏛 Vista Holding</div></div>
       <div class="ksi-section">Dashboards</div>
       <div class="ksi-item active" onclick="showKpiSec('ops',this)" id="ksi-ops">◈ Operaciones</div>
       <div class="ksi-item" onclick="showKpiSec('content',this)" id="ksi-content">◈ Contenido</div>
+      <div class="ksi-item" onclick="showKpiSec('objetivos-m',this)" id="ksi-objetivos">◈ Objetivos</div>
       <div class="ksi-section">Ventas</div>
       <div class="ksi-item" onclick="showKpiSec('leads-m',this)">⬡ Leads</div>
+      <div class="ksi-item" onclick="showKpiSec('pipeline-m',this)" id="ksi-pipeline">⬡ Pipeline</div>
       <div class="ksi-item" onclick="showKpiSec('agendas-m',this)">⬡ Agendas</div>
       <div class="ksi-item" onclick="showKpiSec('ingresos-m',this)">⬡ Ingresos</div>
+      <div class="ksi-item" onclick="showKpiSec('cobros-m',this)" id="ksi-cobros">⬡ Cobros y Cuotas</div>
       <div class="ksi-item" onclick="showKpiSec('gastos-m',this)">⬡ Gastos</div>
       <div class="ksi-section">Producto</div>
       <div class="ksi-item" onclick="showKpiSec('clientes-m',this)">⬡ Clientes</div>
@@ -420,6 +500,7 @@ table.t tr:hover td{background:var(--d2)}
       <div class="ksi-item" onclick="showKpiSec('viral-m',this)">⬡ Calculadora</div>
       <div class="ksi-section">Config</div>
       <div class="ksi-item" onclick="showKpiSec('negocio-m',this)">⬡ Mi Negocio</div>
+      <div class="ksi-item" onclick="showKpiSec('integ-m',this)" id="ksi-integ">🔌 Integraciones</div>
     </div>
     <!-- KPI MAIN CONTENT -->
     <div class="portal-body" style="flex:1">
@@ -656,9 +737,17 @@ table.t tr:hover td{background:var(--d2)}
             <option value="">Todos los seguimientos</option>
             <option>Sin seguimiento</option><option>1 seguimiento</option><option>2 seguimientos</option><option>3 seguimientos</option><option>4 seguimientos</option><option>5 seguimientos</option>
           </select>
-          <button onclick="document.getElementById('leads-search').value='';document.getElementById('leads-filter-estado').value='';document.getElementById('leads-filter-fuente').value='';document.getElementById('leads-filter-seg').value='';filterLeadsTable()" style="background:var(--d3);border:1px solid var(--br);color:var(--t3);border-radius:8px;padding:7px 12px;font-size:11px;cursor:pointer;font-family:var(--font)">↺ Reset</button>
+          <select id="leads-filter-source" onchange="filterLeadsTable()" style="flex:1;min-width:130px;background:var(--d3);border:1px solid var(--br);border-radius:8px;padding:7px 10px;color:var(--t2);font-size:11px;font-family:var(--font);outline:none">
+            <option value="">Todas las entradas</option><option value="manual">✍️ Manual</option><option value="manychat">🤖 ManyChat</option><option value="calendly">📅 Calendly</option><option value="calcom">🗓️ Cal.com</option>
+          </select>
+          <button onclick="document.getElementById('leads-search').value='';document.getElementById('leads-filter-estado').value='';document.getElementById('leads-filter-fuente').value='';document.getElementById('leads-filter-seg').value='';document.getElementById('leads-filter-source').value='';filterLeadsTable()" style="background:var(--d3);border:1px solid var(--br);color:var(--t3);border-radius:8px;padding:7px 12px;font-size:11px;cursor:pointer;font-family:var(--font)">↺ Reset</button>
         </div>
         <div class="tbl-scroll"><div id="tbl-leads"></div></div></div></div>
+      <div class="kpi-section" id="ksec-pipeline-m"><div id="crm-pipeline"></div></div>
+      <div class="kpi-section" id="ksec-cobros-m"><div id="crm-cobros"></div></div>
+      <div class="kpi-section" id="ksec-objetivos-m"><div id="crm-objetivos"></div></div>
+      <div class="kpi-section" id="ksec-integ-m"><div id="crm-integ"></div></div>
+      <div class="kpi-section" id="ksec-holding-m"><div id="crm-holding"></div></div>
       <div class="kpi-section" id="ksec-agendas-m"><div class="tw"><div class="th2"><h3>Agendas</h3><button class="ba" onclick="openAgModal()">+ Nueva Agenda</button></div>
         <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
           <div style="display:flex;align-items:center;gap:8px;background:var(--d3);border:1px solid var(--br);border-radius:10px;padding:8px 12px;flex:1">
@@ -666,7 +755,7 @@ table.t tr:hover td{background:var(--d2)}
             <input id="agendas-search" oninput="filterAgendasTable()" placeholder="Buscar por nombre..." style="background:none;border:none;outline:none;color:var(--tx);font-size:12px;font-family:var(--font);width:100%">
           </div>
           <select id="agendas-filter-resultado" onchange="filterAgendasTable()" style="background:var(--d3);border:1px solid var(--br);border-radius:8px;padding:7px 10px;color:var(--t2);font-size:11px;font-family:var(--font);outline:none">
-            <option value="">Todos los resultados</option><option>Pendiente</option><option>Cerrado</option><option>No Show</option><option>Reagendado</option>
+            <option value="">Todos los resultados</option><option>Pendiente</option><option>Cerrado</option><option>No Show</option><option>No Calificado</option><option>Seguimiento</option><option>Reagendado</option><option>Cancelada</option>
           </select>
         </div>
         <div class="tbl-scroll"><div id="tbl-agendas"></div></div></div></div>
@@ -871,6 +960,15 @@ table.t tr:hover td{background:var(--d2)}
 <!-- LEAD -->
 <input type="hidden" id="edit-mode-id"><input type="hidden" id="edit-mode-type"><div class="ov" id="m-lead"><div class="modal"><div class="mh"><h3 id="m-lead-t">Nuevo Lead</h3><button class="mc" onclick="closeM('m-lead')">✕</button></div><div class="mb"><input type="hidden" id="lead-idx"><div class="fg"><div class="fr"><label>Nombre</label><input id="l-n"></div><div class="fr"><label>Instagram</label><input id="l-ig" placeholder="@usuario"></div></div><div class="fg"><div class="fr"><label>Fecha</label><input type="date" id="l-f"></div></div><div class="fg"><div class="fr"><label>Estado</label><select id="l-est" onchange="onLeadEstadoChange()"><option>Nuevo</option><option>Lead Magnet</option><option>Fase 1</option><option>Fase 2</option><option>Fase 3</option><option>Fase 4</option><option>Fase 5</option><option>Fase 6</option><option>Post-agenda</option><option>Vio VSL post-agenda</option><option>Agendado</option><option>Varios lead magnets vistos</option><option>Perdido</option></select></div><div class="fr"><label>¿Agendó?</label><select id="l-ag" onchange="onLeadEstadoChange()"><option value="No">No</option><option value="Si">Sí</option></select></div></div><div class="fr"><label>Fuente</label><select id="l-fue" onchange="onLeadFuenteChange()"><option>Instagram Orgánico</option><option>Instagram ADS</option><option>Referido</option><option>TikTok</option><option>YouTube</option><option>Prospección en frío</option><option>Otro</option></select></div>
 <div class="fr" id="l-contenido-row"><label>¿De qué contenido llegó? (Reel / Historia)</label><input id="l-contenido" placeholder="Ej: Reel 'El error que todos cometen', Historia CTA del lunes..."></div>
+<div class="crm-sub">Contacto</div>
+<div class="fg"><div class="fr"><label>Teléfono / WhatsApp</label><input id="l-tel" placeholder="+57 300 000 0000"></div><div class="fr"><label>Email</label><input id="l-email" type="email" placeholder="correo@ejemplo.com"></div></div>
+<div class="crm-sub">Seguimiento</div>
+<div class="fg"><div class="fr"><label>Origen</label><select id="l-origen"><option value="">—</option><option>Inbound</option><option>Outbound</option></select></div><div class="fr"><label>Responsable (setter / closer)</label><input id="l-resp" list="crm-resp-list" placeholder="Ej: Laura"></div></div>
+<div class="fg"><div class="fr"><label>Seguimientos hechos</label><input type="number" id="l-seg" min="0" value="0"></div><div class="fr"><label>Próximo seguimiento</label><input type="date" id="l-prox"></div></div>
+<div class="fr"><label>Etiquetas (separadas por coma)</label><input id="l-tags" placeholder="Ej: Guía gratis, Webinar, Caliente"></div>
+<div class="fr"><label>Última acción</label><input id="l-ult" placeholder="Ej: Le envié el VSL por DM"></div>
+<div class="fr"><label>Notas</label><textarea id="l-notas" rows="2" style="resize:vertical"></textarea></div>
+<div id="l-hist"></div>
 <button class="bp" onclick="saveLead()">Guardar</button></div></div></div>
 
 <!-- AGENDA -->
@@ -878,7 +976,9 @@ table.t tr:hover td{background:var(--d2)}
   <div class="lead-swrap"><label>Buscar lead</label><input type="text" class="lsi" id="ag-search" placeholder="Escribe para buscar..." oninput="filterLS()" autocomplete="off"><div class="ldd" id="ag-dd"></div></div>
   <div class="fg"><div class="fr"><label>Nombre</label><input id="ag-n"></div><div class="fr"><label>Instagram</label><input id="ag-ig"></div></div>
   <div class="fg"><div class="fr"><label>Fecha llamada</label><input type="date" id="ag-f"></div><div class="fr"><label>Teléfono</label><input id="ag-tel"></div></div>
-  <div class="fg"><div class="fr"><label>Calificación</label><select id="ag-cal"><option>Alta</option><option>Media</option><option>Baja</option></select></div><div class="fr"><label>Resultado</label><select id="ag-res"><option>Pendiente</option><option>Cerrado</option><option>No Show</option><option>No Calificado</option><option>Seguimiento</option></select></div></div>
+  <div class="fg"><div class="fr"><label>Hora</label><input type="time" id="ag-hora"></div><div class="fr"><label>Email</label><input id="ag-email" type="email"></div></div>
+  <div class="fg"><div class="fr"><label>Link de la reunión</label><input id="ag-link" placeholder="https://..."></div><div class="fr"><label>Responsable (closer)</label><input id="ag-resp" list="crm-resp-list"></div></div>
+  <div class="fg"><div class="fr"><label>Calificación</label><select id="ag-cal"><option>Alta</option><option>Media</option><option>Baja</option></select></div><div class="fr"><label>Resultado</label><select id="ag-res"><option>Pendiente</option><option>Cerrado</option><option>No Show</option><option>No Calificado</option><option>Seguimiento</option><option>Cancelada</option></select></div></div>
   <div class="fr"><label>Notas</label><textarea id="ag-not" rows="2" style="resize:none"></textarea></div>
   <button class="bp" onclick="saveAgenda()">Guardar</button>
 </div></div></div>
@@ -1372,7 +1472,7 @@ const now=new Date();const CY=now.getFullYear();
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 function showToast(m){const t=document.getElementById('toast');t.textContent=m||'Guardado';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 function fD(d){if(!d)return'-';return new Date(d+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'2-digit'});}
-function fM(n){return'$'+Number(n||0).toLocaleString('es-ES');}
+function fM(n){const c=window.CRMCFG||{};const m=c.moneda||'USD';if(m==='USD')return'$'+Number(n||0).toLocaleString('es-ES');const v=Math.round(Number(n||0)*(Number(c.tasa)||1));return(CRM_SYM[m]||'$')+v.toLocaleString('es-ES')+' '+m;}
 function emptyEl(m){return`<div class="empty-s"><div class="ei">◈</div><p>${m}</p></div>`;}
 function addDays(d,n){if(!d)return null;const dt=new Date(d+'T12:00:00');dt.setDate(dt.getDate()+n);return dt.toISOString().slice(0,10);}
 function isWithin90(d){if(!d)return false;return(now-new Date(d+'T12:00:00'))/(864e5)<=90;}
@@ -1498,6 +1598,16 @@ function showAdminHome(){
         <div class="hcp-row"><div class="hcp-dot"></div><div class="hcp-txt">Lista de todos los clientes</div></div>
         <div class="hcp-row"><div class="hcp-dot"></div><div class="hcp-txt">Click → ver portal del cliente</div></div>
         <div class="hcp-row"><div class="hcp-dot"></div><div class="hcp-txt">Ver KPI en tiempo real</div></div>
+      </div>
+    </div>
+    <div class="home-card" onclick="openKPI(null)">
+      <div class="hc-icon">📊</div>
+      <div class="hc-title">Mi Dashboard KPI</div>
+      <div class="hc-desc">El CRM de Alecor Consulting: tus leads, agendas de Cal.com, ingresos y cobros.</div>
+      <div class="hc-preview">
+        <div class="hcp-row"><div class="hcp-dot"></div><div class="hcp-txt">Leads · Pipeline · Agendas</div></div>
+        <div class="hcp-row"><div class="hcp-dot"></div><div class="hcp-txt">Cobros · Objetivos</div></div>
+        <div class="hcp-row"><div class="hcp-dot"></div><div class="hcp-txt">Integración con Cal.com</div></div>
       </div>
     </div>
     <div class="home-card" onclick="openAdmin('editor')">
@@ -1719,6 +1829,7 @@ async function loadKPIData(){
     negQ(sb.from('ideas').select('*').eq('user_id',uid)).order('created_at',{ascending:false})
   ]);
   KPI={leads:l.data||[],agendas:a.data||[],ingresos:i.data||[],gastos:g.data||[],clientes:c.data||[],wins:w.data||[],reels:r.data||[],historias:h.data||[],yt:y.data||[],viralidad:v.data||[],programas:p.data||[],pasarelas:pa.data||[],ideas:id.data||[]};
+  try{await crmLoadExtra();}catch(e){console.warn('CRM v2:',e);}
 }
 
 function showKpiSec(sec,el){
@@ -1729,7 +1840,12 @@ function showKpiSec(sec,el){
   if(sec==='ops')renderOps();
   else if(sec==='content'){renderContentGeneral();}
   else if(sec==='leads-m')filterLeadsTable();
-  else if(sec==='agendas-m')renderTbl('agendas','tbl-agendas');
+  else if(sec==='agendas-m')filterAgendasTable();
+  else if(sec==='pipeline-m')crmRenderPipeline();
+  else if(sec==='cobros-m')crmRenderCobros();
+  else if(sec==='objetivos-m')crmRenderObjetivos();
+  else if(sec==='integ-m')crmRenderIntegraciones();
+  else if(sec==='holding-m')crmRenderHolding();
   else if(sec==='ingresos-m')renderTbl('ingresos','tbl-ingresos');
   else if(sec==='gastos-m')renderTbl('gastos','tbl-gastos');
   else if(sec==='clientes-m')renderTbl('clientes','tbl-clientes');
@@ -1942,6 +2058,7 @@ async function deleteRow(type,id){
 function renderTbl(type,elId){
   const el=document.getElementById(elId);
   if(type==='leads'){renderLeadsTbl(el);return;}
+  if(type==='agendas'){filterAgendasTable();return;}
   const keyMap={agendas:{cols:['Nombre','Fecha','Cal.','Resultado','Notas',''],keys:['nombre','fecha','calificacion','resultado','notas','_edit'],fmt:{fecha:fD,calificacion:v=>`<span class="st ${v==='Alta'?'sg':v==='Media'?'sy':'sm'}">${v||'-'}</span>`,resultado:v=>`<span class="st ${v==='Cerrado'?'sg':v==='No Show'?'sr':v==='Pendiente'?'sy':'sm'}">${v||'-'}</span>`}},ingresos:{cols:['Nombre','Tipo','Programa','Fecha','Monto',''],keys:['nombre','tipo','programa','fecha','monto','_edit'],fmt:{tipo:v=>`<span class="st ${v==='nuevo'?'sg':'sb2'}">${v==='nuevo'?'Nuevo':'Cuota'}</span>`,fecha:fD,monto:v=>`<b style="color:var(--gold)">${fM(v)}</b>`}},gastos:{cols:['Detalle','Fecha','Monto','Categoría',''],keys:['detalle','fecha','monto','categoria','_edit'],fmt:{fecha:fD,monto:v=>`<span style="color:var(--er)">${fM(v)}</span>`}},clientes:{cols:['Nombre','Instagram','Ingreso','Fin','Activo',''],keys:['nombre','ig','fecha_ingreso','fecha_fin','activo','_edit'],fmt:{fecha_ingreso:fD,fecha_fin:fD,activo:v=>`<span class="st ${v==='Si'?'sg':'sm'}">${v==='Si'?'Activo':'Inactivo'}</span>`}},reels:{cols:['Nombre','Estructura','Fecha','Views','Coms','Segs',''],keys:['nombre','estructura','fecha','views','comentarios','seguidores_nuevos','_edit'],fmt:{fecha:fD,views:v=>Number(v||0).toLocaleString()}},historias:{cols:['Idea','Formato','Fecha','Views','Resp. CTA',''],keys:['idea','formato','fecha','views','respuestas_cta','_edit'],fmt:{fecha:fD,views:v=>Number(v||0).toLocaleString()}},yt:{cols:['Título','Fecha','Views','%CTR','%Ret.',''],keys:['titulo','fecha','views','ctr','retencion','_edit'],fmt:{fecha:fD,views:v=>Number(v||0).toLocaleString(),ctr:v=>v+'%',retencion:v=>v+'%'}}};
   const cfg=keyMap[type];const data=KPI[type==='yt'?'yt':type];
   if(!data||!data.length){el.innerHTML=emptyEl('Sin registros aún');return;}
@@ -1968,27 +2085,33 @@ function setIdeasTab(tipo){
 
 function renderLeadsTbl(el,data){
   data=data||KPI.leads;
-  // Siempre ordenar por fecha más reciente primero
   data=[...data].sort((a,b)=>{if(!a.fecha&&!b.fecha)return 0;if(!a.fecha)return 1;if(!b.fecha)return -1;return new Date(b.fecha)-new Date(a.fecha);});
   if(!data||!data.length){el.innerHTML=emptyEl('Sin leads aún');return;}
-  el.innerHTML=`<table class="t"><thead><tr><th>Nombre</th><th>Instagram</th><th>Fecha</th><th>Estado</th><th>Fuente</th><th>Seguimientos</th><th></th></tr></thead><tbody>${data.map(row=>`<tr ondblclick="openEdit('leads','${row.id}')" style="cursor:pointer">
-    <td>${row.nombre||'—'}</td><td>${row.ig||'—'}</td><td>${fD(row.fecha)}</td>
-    <td><span class="st ${row.estado==='Agendado'?'sg':row.estado==='Perdido'?'sr':row.estado==='Nuevo'?'sy':'sm'}">${row.estado||'-'}</span></td>
-    <td>${row.fuente||'—'}</td>
+  const hoy=crmTodayISO();
+  el.innerHTML=`<table class="t"><thead><tr><th>Nombre</th><th>Instagram</th><th>Contacto</th><th>Fecha</th><th>Estado</th><th>Fuente</th><th>Etiquetas</th><th>Próx. seguimiento</th><th>Seguimientos</th><th></th></tr></thead><tbody>${data.map(row=>{
+    const tags=(row.etiquetas||[]).slice(0,3).map(t=>`<span class="crm-tag">${esc(t)}</span>`).join('')+((row.etiquetas||[]).length>3?`<span class="crm-tag">+${row.etiquetas.length-3}</span>`:'');
+    const prox=row.proximo_seguimiento?`<span class="st ${row.proximo_seguimiento<hoy?'sr':row.proximo_seguimiento===hoy?'sy':'sm'}">${fD(row.proximo_seguimiento)}</span>`:'—';
+    const contacto=[row.telefono?`<a class="crm-lnk" href="https://wa.me/${String(row.telefono).replace(/\D/g,'')}" target="_blank" onclick="event.stopPropagation()" title="Abrir WhatsApp">💬 ${esc(row.telefono)}</a>`:'',row.email?`<span class="crm-mini">${esc(row.email)}</span>`:''].filter(Boolean).join('<br>')||'—';
+    return`<tr ondblclick="openEdit('leads','${row.id}')" style="cursor:pointer">
+    <td>${esc(row.nombre||'—')} ${crmSourceBadge(row.source)}${row.responsable?`<div class="crm-mini">👤 ${esc(row.responsable)}</div>`:''}</td><td>${esc(row.ig||'—')}</td><td>${contacto}</td><td>${fD(row.fecha)}</td>
+    <td><span class="st ${row.estado==='Agendado'?'sg':row.estado==='Perdido'?'sr':row.estado==='Nuevo'?'sy':'sm'}">${esc(row.estado||'-')}</span></td>
+    <td>${esc(row.fuente||'—')}</td><td>${tags||'—'}</td><td>${prox}</td>
     <td><select onchange="updateSeguimiento('${row.id}',this.value)" style="background:var(--d3);border:1px solid var(--br);color:var(--tx);padding:3px 6px;border-radius:5px;font-size:10px;font-family:var(--font);outline:none;cursor:pointer">
       ${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${Number(row.seguimientos||0)===n?'selected':''}>${n===0?'Sin seguimiento':n+' seguimiento'+(n>1?'s':'')}</option>`).join('')}
     </select></td>
     <td>${editPencilBtn('leads',row.id)}</td>
-  </tr>`).join('')}</tbody></table>`;
+  </tr>`;}).join('')}</tbody></table>`;
 }
 function filterLeadsTable(){
   const q=(document.getElementById('leads-search')?.value||'').toLowerCase().trim();
   const est=document.getElementById('leads-filter-estado')?.value||'';
   const fue=document.getElementById('leads-filter-fuente')?.value||'';
   const seg=document.getElementById('leads-filter-seg')?.value||'';
+  const src=document.getElementById('leads-filter-source')?.value||'';
   let filtered=KPI.leads.filter(l=>{
-    if(q&&!(l.nombre||'').toLowerCase().includes(q)&&!(l.ig||'').toLowerCase().includes(q))return false;
+    if(q&&![l.nombre,l.ig,l.email,l.telefono,(l.etiquetas||[]).join(' '),l.responsable].join(' ').toLowerCase().includes(q))return false;
     if(est&&l.estado!==est)return false;
+    if(src&&(l.source||'manual')!==src)return false;
     if(fue&&l.fuente!==fue)return false;
     const segLabel=Number(l.seguimientos||0)===0?'Sin seguimiento':`${l.seguimientos} seguimiento${Number(l.seguimientos)>1?'s':''}`;
     if(seg&&segLabel!==seg)return false;
@@ -2004,13 +2127,14 @@ function filterAgendasTable(){
   const q=(document.getElementById('agendas-search')?.value||'').toLowerCase();
   const res=document.getElementById('agendas-filter-resultado')?.value||'';
   const filtered=KPI.agendas.filter(a=>{
-    if(q&&!(a.nombre||'').toLowerCase().includes(q))return false;
+    if(q&&![a.nombre,a.ig,a.email,a.responsable].join(' ').toLowerCase().includes(q))return false;
     if(res&&a.resultado!==res)return false;
     return true;
-  });
+  }).sort((a,b)=>{if(!a.fecha&&!b.fecha)return 0;if(!a.fecha)return 1;if(!b.fecha)return -1;return(b.fecha+(b.hora||'')).localeCompare(a.fecha+(a.hora||''));});
   const el=document.getElementById('tbl-agendas');if(!el)return;
-  if(!filtered.length){el.innerHTML=emptyEl('Sin resultados');return;}
-  el.innerHTML=`<table class="t"><thead><tr><th>Nombre</th><th>Fecha</th><th>Cal.</th><th>Resultado</th><th>Notas</th><th></th></tr></thead><tbody>${filtered.map(row=>`<tr ondblclick="openEdit('agendas','${row.id}')" style="cursor:pointer"><td>${row.nombre||'—'}</td><td>${fD(row.fecha)}</td><td><span class="st ${row.calificacion==='Alta'?'sg':row.calificacion==='Media'?'sy':'sm'}">${row.calificacion||'-'}</span></td><td><span class="st ${row.resultado==='Cerrado'?'sg':row.resultado==='No Show'?'sr':row.resultado==='Pendiente'?'sy':'sm'}">${row.resultado||'-'}</span></td><td>${row.notas||'—'}</td><td>${editPencilBtn('agendas',row.id)}</td></tr>`).join('')}</tbody></table>`;
+  if(!filtered.length){el.innerHTML=emptyEl(KPI.agendas.length?'Sin resultados':'Sin agendas aún');return;}
+  const evB=e=>e==='cancelada'?'<span class="st sr">Cancelada</span>':e==='reprogramada'?'<span class="st sb2">Reprogramada</span>':'';
+  el.innerHTML=`<table class="t"><thead><tr><th>Nombre</th><th>Fecha</th><th>Cal.</th><th>Resultado</th><th>Reunión</th><th>Notas</th><th></th></tr></thead><tbody>${filtered.map(row=>`<tr ondblclick="openEdit('agendas','${row.id}')" style="cursor:pointer"><td>${esc(row.nombre||'—')} ${crmSourceBadge(row.source)}${row.responsable?`<div class="crm-mini">👤 ${esc(row.responsable)}</div>`:''}</td><td>${fD(row.fecha)}${row.hora?` <span class="crm-mini">${esc(row.hora)}</span>`:''} ${evB(row.estado_evento)}</td><td><span class="st ${row.calificacion==='Alta'?'sg':row.calificacion==='Media'?'sy':'sm'}">${esc(row.calificacion||'-')}</span></td><td><span class="st ${row.resultado==='Cerrado'?'sg':row.resultado==='No Show'||row.resultado==='Cancelada'?'sr':row.resultado==='Pendiente'?'sy':'sm'}">${esc(row.resultado||'-')}</span></td><td>${row.link_reunion&&/^https?:/i.test(row.link_reunion)?`<a class="crm-lnk" href="${esc(row.link_reunion)}" target="_blank" onclick="event.stopPropagation()">🎥 Unirse</a>`:'—'}</td><td style="white-space:normal;max-width:260px">${esc(row.notas||'—')}</td><td>${editPencilBtn('agendas',row.id)}</td></tr>`).join('')}</tbody></table>`;
 }
 function filterClientesTable(){
   const q=(document.getElementById('clientes-search')?.value||'').toLowerCase();
@@ -2068,10 +2192,11 @@ function fillLeadEdit(r){
   document.getElementById('l-fue').value=r.fuente||'Instagram Orgánico';
   document.getElementById('l-ag').value=r.agendo||'No';
   if(document.getElementById('l-contenido'))document.getElementById('l-contenido').value=r.contenido_origen||'';
+  crmFillLeadExtra(r);
   onLeadFuenteChange();
   document.getElementById('m-lead-t').textContent='Editar Lead';
 }
-function fillAgendaEdit(r){document.getElementById('ag-idx').value=r.id;document.getElementById('ag-n').value=r.nombre||'';document.getElementById('ag-ig').value=r.ig||'';document.getElementById('ag-f').value=r.fecha||'';document.getElementById('ag-tel').value=r.telefono||'';document.getElementById('ag-cal').value=r.calificacion||'Alta';document.getElementById('ag-res').value=r.resultado||'Pendiente';document.getElementById('ag-not').value=r.notas||'';document.getElementById('m-ag-t').textContent='Editar Agenda';}
+function fillAgendaEdit(r){document.getElementById('ag-idx').value=r.id;document.getElementById('ag-n').value=r.nombre||'';document.getElementById('ag-ig').value=r.ig||'';document.getElementById('ag-f').value=r.fecha||'';document.getElementById('ag-tel').value=r.telefono||'';document.getElementById('ag-cal').value=r.calificacion||'Alta';document.getElementById('ag-res').value=r.resultado||'Pendiente';document.getElementById('ag-not').value=r.notas||'';document.getElementById('ag-hora').value=r.hora||'';document.getElementById('ag-email').value=r.email||'';document.getElementById('ag-link').value=r.link_reunion||'';document.getElementById('ag-resp').value=r.responsable||'';document.getElementById('m-ag-t').textContent='Editar Agenda';}
 function fillIngresoEdit(r){populateIngDD();document.getElementById('ing-idx').value=r.id;setTipo(r.tipo||'nuevo');document.getElementById('in-n').value=r.nombre||'';document.getElementById('in-f').value=r.fecha||'';document.getElementById('in-m').value=r.monto||0;document.getElementById('in-prog').value=r.programa||'';document.getElementById('in-pas').value=r.pasarela||'';document.getElementById('m-ing-t').textContent='Editar Ingreso';}
 function fillGastoEdit(r){document.getElementById('gas-idx').value=r.id;document.getElementById('g-d').value=r.detalle||'';document.getElementById('g-f').value=r.fecha||'';document.getElementById('g-m').value=r.monto||0;document.getElementById('g-cat').value=r.categoria||'Herramientas';document.getElementById('g-desc').value=r.descripcion||'';document.getElementById('m-gas-t').textContent='Editar Gasto';}
 function fillClienteEdit(r){populateCProg();document.getElementById('cl-idx').value=r.id;document.getElementById('cl-n').value=r.nombre||'';document.getElementById('cl-ig').value=r.ig||'';document.getElementById('cl-tel').value=r.telefono||'';document.getElementById('cl-ing').value=r.fecha_ingreso||'';document.getElementById('cl-activo').value=r.activo||'Si';document.getElementById('m-cl-t').textContent='Editar Cliente';}
@@ -2259,7 +2384,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='in-pas'||e.target.id==='in-m')calcCom();
 });
 
-function openAgModal(){document.getElementById('ag-idx').value='';['ag-n','ag-ig','ag-tel','ag-search'].forEach(id=>document.getElementById(id).value='');document.getElementById('ag-not').value='';document.getElementById('ag-dd').classList.remove('show');document.getElementById('m-ag-t').textContent='Nueva Agenda';openMod('m-agenda');}
+function openAgModal(){document.getElementById('ag-idx').value='';['ag-n','ag-ig','ag-tel','ag-search','ag-f','ag-hora','ag-email','ag-link','ag-resp'].forEach(id=>document.getElementById(id).value='');document.getElementById('ag-not').value='';document.getElementById('ag-dd').classList.remove('show');document.getElementById('m-ag-t').textContent='Nueva Agenda';openMod('m-agenda');}
 function filterLS(){const q=document.getElementById('ag-search').value.trim().toLowerCase();const dd=document.getElementById('ag-dd');if(!q){dd.classList.remove('show');return}const m=KPI.leads.filter(l=>(l.nombre||'').toLowerCase().includes(q)||(l.ig||'').toLowerCase().includes(q)).slice(0,8);dd.innerHTML=m.length?m.map((l,i)=>`<div class="lo" onclick="selLead(${KPI.leads.indexOf(l)})"><div>${l.nombre||'—'}</div><div class="lm">${l.ig||''} · ${l.fuente||''} · ${l.estado||''}</div></div>`).join(''):'<div class="lo" style="color:var(--t3)">Sin resultados</div>';dd.classList.add('show');}
 function selLead(i){const l=KPI.leads[i];document.getElementById('ag-n').value=l.nombre||'';document.getElementById('ag-ig').value=l.ig||'';document.getElementById('ag-search').value=l.nombre||'';document.getElementById('ag-dd').classList.remove('show');}
 
@@ -2267,32 +2392,48 @@ function openClienteModal(){populateCProg();document.getElementById('cl-idx').va
 function populateCProg(){const s=document.getElementById('cl-prog');s.innerHTML='<option value="">—</option>';KPI.programas.forEach(p=>s.innerHTML+=`<option value="${p.id}">${p.nombre} (${p.dias||'?'} días)</option>`);}
 function calcCF(){const pid=document.getElementById('cl-prog').value;const ing=document.getElementById('cl-ing').value;const prog=KPI.programas.find(p=>p.id===pid);const el=document.getElementById('cl-fp');if(!prog||!ing){el.innerHTML='';return}const dias=parseInt(prog.dias||90);const fin=addDays(ing,dias);const cuotasD=parseInt(prog.cuotas||1);const csel=document.getElementById('cl-cuotas');const cv=csel.value;csel.innerHTML='';for(let i=1;i<=cuotasD;i++)csel.innerHTML+=`<option value="${i}">${i} cuota${i>1?'s':''}</option>`;if(cv&&parseInt(cv)<=cuotasD)csel.value=cv;const cuotas=parseInt(csel.value)||1;const inter=cuotas>1?Math.round(dias/cuotas):0;let html=`<div class="fcp"><b>Fin de servicio:</b> ${fD(fin)}<br>`;if(cuotas>1){html+=`<b>Fechas de cobro:</b><br>`;for(let i=1;i<=cuotas;i++){const fc=addDays(ing,(i-1)*inter);html+=`· Cuota ${i}: ${fD(fc)}<br>`;}}html+='</div>';el.innerHTML=html;}
 function calcTasa(){const seg=getSeg();const v=parseInt(document.getElementById('h-v').value)||0;const cta=parseInt(document.getElementById('h-cta').value)||0;const base=v>0?v:(seg>0?seg:0);if(base>0)document.getElementById('h-tasa').value=(cta/base*100).toFixed(1)+'%';else document.getElementById('h-tasa').value='';}
-function resetMod(t){const maps={lead:['l-n','l-ig','l-f'],gasto:['g-d','g-f','g-m','g-desc'],reel:['r-n','r-gancho','r-f','r-link'],hist:['h-idea','h-f','h-tasa'],yt:['y-t','y-f','y-d']};(maps[t]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});['r-v','r-c','r-s','r-l','h-v','h-cta','y-v','y-ctr','y-ret'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=0;});['lead-idx','ag-idx','gas-idx','reel-idx','hist-idx','yt-idx'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('m-lead-t')&&(document.getElementById('m-lead-t').textContent='Nuevo Lead');}
+function resetMod(t){if(t==='lead')crmResetLeadExtra();const maps={lead:['l-n','l-ig','l-f'],gasto:['g-d','g-f','g-m','g-desc'],reel:['r-n','r-gancho','r-f','r-link'],hist:['h-idea','h-f','h-tasa'],yt:['y-t','y-f','y-d']};(maps[t]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});['r-v','r-c','r-s','r-l','h-v','h-cta','y-v','y-ctr','y-ret'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=0;});['lead-idx','ag-idx','gas-idx','reel-idx','hist-idx','yt-idx'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('m-lead-t')&&(document.getElementById('m-lead-t').textContent='Nuevo Lead');}
 
 async function saveLead(){
   const id=document.getElementById('lead-idx').value;
-  const o={user_id:portalClientId,...negF(),nombre:document.getElementById('l-n').value,ig:document.getElementById('l-ig').value,fecha:document.getElementById('l-f').value||null,estado:document.getElementById('l-est').value,fuente:document.getElementById('l-fue').value,agendo:document.getElementById('l-ag').value,contenido_origen:document.getElementById('l-contenido')?.value||''};
-  if(id)await sb.from('leads').update(o).eq('id',id);
-  else await sb.from('leads').insert(o);
+  const prev=id?KPI.leads.find(l=>String(l.id)===String(id)):null;
+  const g=x=>document.getElementById(x)?.value??'';
+  const o={user_id:portalClientId,...negF(),nombre:g('l-n'),ig:g('l-ig'),fecha:g('l-f')||null,estado:g('l-est'),fuente:g('l-fue'),agendo:g('l-ag'),contenido_origen:g('l-contenido')};
+  if(!o.nombre.trim()&&!o.ig.trim()){showToast('Escribe al menos el nombre o el Instagram');return;}
+  const extra={telefono:g('l-tel').trim()||null,email:g('l-email').trim().toLowerCase()||null,origen:g('l-origen')||null,responsable:g('l-resp').trim()||null,seguimientos:parseInt(g('l-seg'))||0,proximo_seguimiento:g('l-prox')||null,etiquetas:crmParseTags(g('l-tags')),ultima_accion:g('l-ult').trim()||null,notas:g('l-notas').trim()||null};
+  const cambioEstado=!prev||prev.estado!==o.estado;
+  if(cambioEstado)extra.estado_updated_at=new Date().toISOString();
+  if(!id)extra.source='manual';
+  const run=row=>id?sb.from('leads').update(row).eq('id',id).select('id').maybeSingle():sb.from('leads').insert(row).select('id').maybeSingle();
+  let res=await run({...o,...extra});
+  if(res.error&&/column|schema cache/i.test(res.error.message||''))res=await run(o); // por si la migración aún no se corrió
+  if(res.error){showToast('Error: '+res.error.message);return;}
+  const leadId=res.data?.id||id;
+  if(cambioEstado&&leadId)crmLogEvento(leadId,prev?.estado||null,o.estado,prev?'Cambio manual':'Lead creado manualmente');
   // Auto-create agenda if estado=Agendado and agendo=Si
   if(o.estado==='Agendado'&&o.agendo==='Si'&&!id){
     const agExist=KPI.agendas.find(a=>a.nombre===o.nombre&&a.ig===o.ig);
     if(!agExist){
-      await sb.from('agendas').insert({user_id:portalClientId,...negF(),nombre:o.nombre,ig:o.ig,fecha:null,telefono:'',calificacion:'Alta',resultado:'Pendiente',notas:''});
+      await sb.from('agendas').insert({user_id:portalClientId,...negF(),nombre:o.nombre,ig:o.ig,fecha:null,telefono:extra.telefono||'',calificacion:'Alta',resultado:'Pendiente',notas:''});
       showToast('Lead guardado + Agenda creada automáticamente');
     }
   } else {
     showToast(id?'Lead actualizado':'Lead guardado');
   }
-  closeM('m-lead');await loadKPIData();filterLeadsTable();
+  closeM('m-lead');await loadKPIData();filterLeadsTable();crmRefreshActive();
   document.getElementById('agenda-prefill-notice')?.remove();
 }
 async function saveAgenda(){
   const id=document.getElementById('ag-idx').value;
-  const o={user_id:portalClientId,...negF(),nombre:document.getElementById('ag-n').value,ig:document.getElementById('ag-ig').value,fecha:document.getElementById('ag-f').value||null,telefono:document.getElementById('ag-tel').value,calificacion:document.getElementById('ag-cal').value,resultado:document.getElementById('ag-res').value,notas:document.getElementById('ag-not').value};
-  if(id)await sb.from('agendas').update(o).eq('id',id);
-  else await sb.from('agendas').insert(o);
-  closeM('m-agenda');await loadKPIData();renderTbl('agendas','tbl-agendas');showToast(id?'Agenda actualizada':'Agenda guardada');
+  const g=x=>document.getElementById(x)?.value??'';
+  const o={user_id:portalClientId,...negF(),nombre:g('ag-n'),ig:g('ag-ig'),fecha:g('ag-f')||null,telefono:g('ag-tel'),calificacion:g('ag-cal'),resultado:g('ag-res'),notas:g('ag-not')};
+  const extra={hora:g('ag-hora')||null,email:g('ag-email').trim().toLowerCase()||null,link_reunion:g('ag-link').trim()||null,responsable:g('ag-resp').trim()||null};
+  if(!id)extra.source='manual';
+  const run=row=>id?sb.from('agendas').update(row).eq('id',id):sb.from('agendas').insert(row);
+  let res=await run({...o,...extra});
+  if(res.error&&/column|schema cache/i.test(res.error.message||''))res=await run(o);
+  if(res.error){showToast('Error: '+res.error.message);return;}
+  closeM('m-agenda');await loadKPIData();filterAgendasTable();crmRefreshActive();showToast(id?'Agenda actualizada':'Agenda guardada');
 }
 async function saveCliente(){const pid=document.getElementById('cl-prog').value;const ing=document.getElementById('cl-ing').value;const prog=KPI.programas.find(p=>p.id===pid);const dias=prog?parseInt(prog.dias||90):0;const fin=ing&&dias?addDays(ing,dias):null;const o={user_id:portalClientId,...negF(),nombre:document.getElementById('cl-n').value,ig:document.getElementById('cl-ig').value,telefono:document.getElementById('cl-tel').value,fecha_ingreso:ing||null,fecha_fin:fin,prog_id:pid||null,cuotas:parseInt(document.getElementById('cl-cuotas').value)||1,activo:document.getElementById('cl-activo').value};await sb.from('clientes_kpi').insert(o);closeM('m-cliente');await loadKPIData();renderTbl('clientes','tbl-clientes');showToast('Cliente guardado');}
 async function saveIngreso(){const o={user_id:portalClientId,...negF(),tipo:tipoIng,nombre:document.getElementById('in-n').value,programa:document.getElementById('in-prog').value,fecha:document.getElementById('in-f').value||null,monto:Number(document.getElementById('in-m').value)||0,cuotas:tipoIng==='nuevo'?parseInt(document.getElementById('in-cuotas').value)||1:1,cuota_num:tipoIng==='cuota'?parseInt(document.getElementById('in-cn').value)||null:null,pasarela:document.getElementById('in-pas').value};await sb.from('ingresos').insert(o);closeM('m-ingreso');await loadKPIData();renderTbl('ingresos','tbl-ingresos');showToast('Ingreso guardado');}
@@ -3038,6 +3179,7 @@ sb.auth.onAuthStateChange(async(event,session)=>{
     if(session&&session.user){
       CU=session.user;
       await loadProfileAndRedirect();
+      try{await crmHandleReturn();}catch(e){console.warn(e);}
     }else{
       showScreen('s-login');
     }
@@ -3046,6 +3188,445 @@ sb.auth.onAuthStateChange(async(event,session)=>{
     showScreen('s-login');
   }
 })();
+</script>
+<script>
+// ═════════════════════════════════════════════════════════════════════
+//  CRM v2 — pipeline, cobros, objetivos, integraciones, holding y moneda
+//  Usa las mismas tablas de siempre (leads, agendas, ingresos, gastos…)
+//  más las tablas nuevas crm_* creadas por la migración.
+// ═════════════════════════════════════════════════════════════════════
+const CRM_ESTADOS=['Nuevo','Lead Magnet','Varios lead magnets vistos','Fase 1','Fase 2','Fase 3','Fase 4','Fase 5','Fase 6','Post-agenda','Vio VSL post-agenda','Agendado','Perdido'];
+const CRM_FUENTES=['Instagram Orgánico','Instagram ADS','Referido','TikTok','YouTube','Prospección en frío','Otro'];
+const CRM_SYM={USD:'$',COP:'$',MXN:'$',ARS:'$',CLP:'$',UYU:'$',PEN:'S/',EUR:'€',BRL:'R$',GBP:'£',DOP:'RD$',GTQ:'Q'};
+const CRM_MONEDAS=[['USD','Dólar'],['COP','Peso colombiano'],['MXN','Peso mexicano'],['ARS','Peso argentino'],['CLP','Peso chileno'],['PEN','Sol peruano'],['UYU','Peso uruguayo'],['DOP','Peso dominicano'],['GTQ','Quetzal'],['EUR','Euro'],['BRL','Real'],['GBP','Libra']];
+window.CRMCFG={moneda:'USD',tasa:1,porcentaje:0};
+const CRM={objetivos:[],integ:[],tablesOk:true,msg:null};
+
+// ─── utilidades ───────────────────────────────────────────────────────
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function crmNeg(){return curNeg||'';}
+function crmParseTags(s){return[...new Set(String(s||'').split(',').map(x=>x.trim()).filter(Boolean))];}
+function crmTodayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function crmAddMonths(iso,n){const d=new Date(iso+'T12:00:00');const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function crmDays(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);}
+function crmHace(iso){if(!iso)return'nunca';const m=Math.round((Date.now()-new Date(iso).getTime())/6e4);if(m<1)return'hace un momento';if(m<60)return`hace ${m} min`;const h=Math.round(m/60);if(h<24)return`hace ${h} h`;const d=Math.round(h/24);return`hace ${d} día${d>1?'s':''}`;}
+function crmSourceBadge(s){const m={manychat:['🤖','ManyChat'],calendly:['📅','Calendly'],calcom:['🗓️','Cal.com']};if(!m[s])return'';return`<span class="crm-src" title="Entró automáticamente por ${m[s][1]}">${m[s][0]} ${m[s][1]}</span>`;}
+function crmActiveSec(){return document.querySelector('#s-kpi .kpi-section.active')?.id||'';}
+function crmRefreshActive(){const a=crmActiveSec();if(a==='ksec-pipeline-m')crmRenderPipeline();else if(a==='ksec-cobros-m')crmRenderCobros();else if(a==='ksec-objetivos-m')crmRenderObjetivos();}
+function crmGoSec(sec){const el=document.querySelector(`#s-kpi .ksi-item[onclick*="'${sec}'"]`);showKpiSec(sec,el);}
+
+async function crmLoadExtra(){
+  const uid=portalClientId,neg=crmNeg();
+  const[c,o,i]=await Promise.all([
+    sb.from('crm_config').select('*').eq('user_id',uid).eq('negocio',neg).maybeSingle(),
+    sb.from('crm_objetivos').select('*').eq('user_id',uid).eq('negocio',neg),
+    sb.from('crm_integraciones').select('*').eq('user_id',uid).eq('negocio',neg)
+  ]);
+  CRM.tablesOk=!c.error;
+  window.CRMCFG={moneda:'USD',tasa:1,porcentaje:0,...(c.data||{})};
+  CRM.objetivos=o.data||[];CRM.integ=i.data||[];
+  const hw=document.getElementById('ksi-holding-wrap');if(hw)hw.style.display=(NEGOCIOS[uid]||[]).length>1?'block':'none';
+  crmFillRespList();
+}
+function crmFillRespList(){let dl=document.getElementById('crm-resp-list');if(!dl){dl=document.createElement('datalist');dl.id='crm-resp-list';document.body.appendChild(dl);}const set=new Set([...KPI.leads,...KPI.agendas].map(x=>x.responsable).filter(Boolean));dl.innerHTML=[...set].map(r=>`<option value="${esc(r)}">`).join('');}
+
+// ─── lead: campos extra, historial ────────────────────────────────────
+async function crmLogEvento(leadId,de,a,detalle){try{await sb.from('crm_lead_eventos').insert({user_id:portalClientId,negocio:curNeg||null,lead_id:String(leadId),estado_de:de,estado_a:a,detalle,source:'manual'});}catch(e){}}
+function crmResetLeadExtra(){['l-tel','l-email','l-resp','l-prox','l-tags','l-ult','l-notas'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const s=document.getElementById('l-seg');if(s)s.value=0;const o=document.getElementById('l-origen');if(o)o.value='';const h=document.getElementById('l-hist');if(h)h.innerHTML='';}
+function crmFillLeadExtra(r){
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v??'';};
+  set('l-tel',r.telefono);set('l-email',r.email);set('l-origen',r.origen||'');set('l-resp',r.responsable);
+  set('l-seg',Number(r.seguimientos||0));set('l-prox',r.proximo_seguimiento);set('l-tags',(r.etiquetas||[]).join(', '));
+  set('l-ult',r.ultima_accion);set('l-notas',r.notas);
+  crmLoadLeadHist(r.id);
+}
+async function crmLoadLeadHist(leadId){
+  const el=document.getElementById('l-hist');if(!el)return;el.innerHTML='';
+  const{data,error}=await sb.from('crm_lead_eventos').select('*').eq('lead_id',String(leadId)).order('created_at',{ascending:false}).limit(30);
+  if(error||!data||!data.length)return;
+  const src={manychat:'ManyChat',calendly:'Calendly',calcom:'Cal.com'};
+  el.innerHTML=`<div class="crm-sub">Historial del lead</div><div class="crm-hist">${data.map(e=>`<div class="crm-hist-row"><span class="crm-hist-d">${new Date(e.created_at).toLocaleString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span><span>${e.estado_de?esc(e.estado_de)+' → ':''}<b>${esc(e.estado_a||'')}</b></span><span class="crm-hist-s">${esc(e.detalle||'')}${src[e.source]?' · '+src[e.source]:''}</span></div>`).join('')}</div>`;
+}
+
+// ─── métricas reutilizables ───────────────────────────────────────────
+function crmMetricas(d,filtro){
+  const inP=(x,k)=>x[k]&&filtro(x[k]);
+  const ing=d.ingresos.filter(i=>inP(i,'fecha'));
+  const precio=i=>{const p=d.programas.find(p=>p.nombre===i.programa);return p?Number(p.precio||0):Number(i.monto||0);};
+  const fac=ing.filter(i=>i.tipo==='nuevo').reduce((s,i)=>s+precio(i),0);
+  const cash=ing.reduce((s,i)=>s+Number(i.monto||0),0);
+  const gas=d.gastos.filter(g=>inP(g,'fecha')).reduce((s,g)=>s+Number(g.monto||0),0);
+  const leads=d.leads.filter(l=>inP(l,'fecha')).length;
+  const ag=d.agendas.filter(a=>inP(a,'fecha'));
+  const cierres=ag.filter(a=>a.resultado==='Cerrado').length;
+  return{facturacion:fac,cash,gastos:gas,balance:cash-gas,leads,agendas:ag.length,cierres,close_rate:ag.length?Math.round(cierres/ag.length*100):0};
+}
+const crmFiltroMes=(y,m)=>f=>{const d=new Date(f+'T12:00:00');return d.getFullYear()===y&&d.getMonth()===m;};
+const crmFiltroAnio=y=>f=>new Date(f+'T12:00:00').getFullYear()===y;
+
+// ═════════════════════════ PIPELINE (kanban) ═════════════════════════
+let crmPipeRange='90',crmPipeQ='',crmPipeResp='';
+function crmRenderPipeline(){
+  const el=document.getElementById('crm-pipeline');if(!el)return;
+  const hoy=crmTodayISO();
+  const leads=KPI.leads.filter(l=>{
+    if(crmPipeRange!=='all'){if(!l.fecha||crmDays(l.fecha,hoy)>Number(crmPipeRange))return false;}
+    if(crmPipeResp&&(l.responsable||'')!==crmPipeResp)return false;
+    if(crmPipeQ&&![l.nombre,l.ig,l.email,(l.etiquetas||[]).join(' ')].join(' ').toLowerCase().includes(crmPipeQ.toLowerCase()))return false;
+    return true;});
+  const extra=[...new Set(leads.map(l=>l.estado).filter(e=>e&&!CRM_ESTADOS.includes(e)))];
+  const cols=[...CRM_ESTADOS,...extra];
+  const total=leads.length,agd=leads.filter(l=>l.agendo==='Si'||l.estado==='Agendado').length,per=leads.filter(l=>l.estado==='Perdido').length;
+  const atras=leads.filter(l=>l.proximo_seguimiento&&l.proximo_seguimiento<=hoy&&l.estado!=='Perdido').length;
+  const resps=[...new Set(KPI.leads.map(l=>l.responsable).filter(Boolean))];
+  const rb=(v,t)=>`<button class="pb${crmPipeRange===v?' active':''}" onclick="crmPipeRange='${v}';crmRenderPipeline()">${t}</button>`;
+  el.innerHTML=`<div class="crm-head"><div class="crm-title">Pipeline de leads<small>Arrastra cada tarjeta a la columna de su nuevo estado. Doble clic para editarla.</small></div><button class="crm-btn" onclick="openMod('m-lead');resetMod('lead')">+ Nuevo lead</button></div>
+  <div class="kg" style="margin-bottom:12px">
+    <div class="kcard"><div class="kl">Leads en vista</div><div class="kv">${total}</div><div class="ks">${crmPipeRange==='all'?'Todos':'Últimos '+crmPipeRange+' días'}</div></div>
+    <div class="kcard g"><div class="kl">Agendados</div><div class="kv">${agd}</div><div class="ks">${total?Math.round(agd/total*100):0}% del total</div></div>
+    <div class="kcard r"><div class="kl">Perdidos</div><div class="kv">${per}</div><div class="ks">${total?Math.round(per/total*100):0}% del total</div></div>
+    <div class="kcard${atras?' y':''}"><div class="kl">Seguimientos para hoy o atrasados</div><div class="kv">${atras}</div><div class="ks">Según "próximo seguimiento"</div></div>
+  </div>
+  <div class="pb-bar" style="margin-bottom:12px;flex-wrap:wrap;gap:6px">${rb('30','30 días')}${rb('90','90 días')}${rb('365','12 meses')}${rb('all','Todos')}
+    <input class="crm-input" placeholder="🔍 Buscar nombre, @, etiqueta…" value="${esc(crmPipeQ)}" oninput="crmPipeQ=this.value;clearTimeout(window._crmPq);window._crmPq=setTimeout(()=>{crmRenderPipeline();const i=document.querySelector('#crm-pipeline .crm-input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},300)" style="min-width:200px">
+    ${resps.length?`<select class="crm-input" onchange="crmPipeResp=this.value;crmRenderPipeline()"><option value="">Todos los responsables</option>${resps.map(r=>`<option ${r===crmPipeResp?'selected':''}>${esc(r)}</option>`).join('')}</select>`:''}
+  </div>
+  <div class="crm-kanban">${cols.map(c=>{const ls=leads.filter(l=>(l.estado||'Nuevo')===c);return`<div class="crm-col" data-estado="${esc(c)}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="crmDrop(event,this)"><div class="crm-col-h"><span>${esc(c)}</span><span class="crm-col-n">${ls.length}</span></div><div class="crm-col-b">${ls.map(crmCard).join('')||'<div class="crm-empty">Suelta aquí</div>'}</div></div>`;}).join('')}</div>`;
+}
+function crmCard(l){
+  const hoy=crmTodayISO();
+  const desde=(l.estado_updated_at||'').slice(0,10)||l.fecha;
+  const dias=desde?Math.max(0,crmDays(desde,hoy)):null;
+  const prox=l.proximo_seguimiento?`<span class="st ${l.proximo_seguimiento<hoy?'sr':l.proximo_seguimiento===hoy?'sy':'sm'}" title="Próximo seguimiento">⏰ ${fD(l.proximo_seguimiento)}</span>`:'';
+  return`<div class="crm-card" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${l.id}');this.classList.add('dragging')" ondragend="this.classList.remove('dragging')" ondblclick="openEdit('leads','${l.id}')">
+    <div class="crm-card-n">${esc(l.nombre||'—')} ${crmSourceBadge(l.source)}</div>
+    <div class="crm-mini">${esc(l.ig||'')}${l.fuente?' · '+esc(l.fuente):''}</div>
+    ${(l.etiquetas||[]).length?`<div style="margin-top:4px">${l.etiquetas.slice(0,3).map(t=>`<span class="crm-tag">${esc(t)}</span>`).join('')}</div>`:''}
+    ${l.ultima_accion?`<div class="crm-mini" style="margin-top:4px">↳ ${esc(l.ultima_accion)}</div>`:''}
+    <div class="crm-card-f"><span class="crm-mini">${dias!==null?dias+'d en estado':''}${l.responsable?' · 👤 '+esc(l.responsable):''}</span>${prox}<button class="crm-plus" title="Sumar un seguimiento" onclick="event.stopPropagation();crmSegPlus('${l.id}')">+1 seg (${Number(l.seguimientos||0)})</button></div>
+  </div>`;
+}
+async function crmDrop(ev,col){
+  ev.preventDefault();col.classList.remove('over');
+  const id=ev.dataTransfer.getData('text/plain');const estado=col.dataset.estado;
+  const l=KPI.leads.find(x=>String(x.id)===String(id));if(!l||l.estado===estado)return;
+  const prev=l.estado;const patch={estado,estado_updated_at:new Date().toISOString()};
+  if(estado==='Agendado')patch.agendo='Si';
+  Object.assign(l,patch);crmRenderPipeline();
+  let r=await sb.from('leads').update(patch).eq('id',id);
+  if(r.error&&/column|schema cache/i.test(r.error.message||'')){const p2={estado};if(patch.agendo)p2.agendo='Si';r=await sb.from('leads').update(p2).eq('id',id);}
+  if(r.error){showToast('Error: '+r.error.message);l.estado=prev;crmRenderPipeline();return;}
+  crmLogEvento(id,prev||null,estado,'Movido en el pipeline');
+  if(estado==='Agendado'&&!KPI.agendas.find(a=>a.nombre===l.nombre&&a.ig===l.ig)){
+    await sb.from('agendas').insert({user_id:portalClientId,...negF(),nombre:l.nombre,ig:l.ig,fecha:null,telefono:l.telefono||'',calificacion:'Alta',resultado:'Pendiente',notas:''});
+    showToast(`${l.nombre} → Agendado (agenda creada)`);await loadKPIData();crmRenderPipeline();
+  }else showToast(`${l.nombre||'Lead'} → ${estado}`);
+}
+async function crmSegPlus(id){
+  const l=KPI.leads.find(x=>String(x.id)===String(id));if(!l)return;
+  const n=Number(l.seguimientos||0)+1;
+  let r=await sb.from('leads').update({seguimientos:n,ultima_accion:`Seguimiento #${n} (${fD(crmTodayISO())})`}).eq('id',id);
+  if(r.error)r=await sb.from('leads').update({seguimientos:n}).eq('id',id);
+  if(r.error){showToast('Error: '+r.error.message);return;}
+  l.seguimientos=n;l.ultima_accion=`Seguimiento #${n} (${fD(crmTodayISO())})`;crmRenderPipeline();showToast(`Seguimiento #${n} registrado`);
+}
+
+// ═════════════════════════ COBROS Y CUOTAS ═══════════════════════════
+let crmCobFiltro='pendientes';
+function crmCalcCobros(){
+  const hoy=crmTodayISO();const ab={};
+  KPI.ingresos.filter(i=>i.tipo==='cuota').forEach(i=>{const k=(i.nombre||'').toLowerCase().trim();(ab[k]=ab[k]||[]).push(i);});
+  return KPI.ingresos.filter(i=>i.tipo==='nuevo'&&i.fecha).map(i=>{
+    const k=(i.nombre||'').toLowerCase().trim();
+    const prog=KPI.programas.find(p=>p.nombre===i.programa);
+    const precio=prog?Number(prog.precio||0):Number(i.monto||0);
+    const abs=ab[k]||[];
+    const pagado=Number(i.monto||0)+abs.reduce((s,a)=>s+Number(a.monto||0),0);
+    const cuotas=Math.max(1,parseInt(i.cuotas)||1);
+    const pagadas=Math.min(cuotas,1+abs.length);
+    const pendiente=Math.max(0,precio-pagado);
+    let montoCuota=cuotas>1?Math.round((precio-Number(i.monto||0))/(cuotas-1)):pendiente;
+    montoCuota=Math.min(montoCuota||pendiente,pendiente);
+    const proxima=pendiente>0?crmAddMonths(i.fecha,pagadas):null;
+    const dias=proxima?crmDays(hoy,proxima):null;
+    const estado=pendiente<=0?'pagado':dias<0?'vencida':dias<=7?'pronto':'al_dia';
+    const cli=KPI.clientes.find(c=>(c.nombre||'').toLowerCase().trim()===k);
+    const lead=KPI.leads.find(l=>(l.nombre||'').toLowerCase().trim()===k);
+    return{id:i.id,nombre:i.nombre,programa:i.programa,precio,pagado,pendiente,cuotas,pagadas,montoCuota,proxima,dias,estado,tel:cli?.telefono||lead?.telefono||''};
+  });
+}
+function crmRenderCobros(){
+  const el=document.getElementById('crm-cobros');if(!el)return;
+  const all=crmCalcCobros();const hoy=new Date();
+  const pend=all.filter(c=>c.pendiente>0);
+  const tot=pend.reduce((s,c)=>s+c.pendiente,0);
+  const venc=pend.filter(c=>c.estado==='vencida');
+  const pronto=pend.filter(c=>c.estado==='pronto');
+  const cobradoMes=KPI.ingresos.filter(i=>i.fecha&&crmFiltroMes(hoy.getFullYear(),hoy.getMonth())(i.fecha)).reduce((s,i)=>s+Number(i.monto||0),0);
+  const list=crmCobFiltro==='pendientes'?pend:crmCobFiltro==='vencidas'?venc:crmCobFiltro==='pronto'?pronto:crmCobFiltro==='pagados'?all.filter(c=>c.pendiente<=0):all;
+  list.sort((a,b)=>(a.proxima||'9999').localeCompare(b.proxima||'9999'));
+  const tb=(v,t,n)=>`<button class="knav${crmCobFiltro===v?' active':''}" onclick="crmCobFiltro='${v}';crmRenderCobros()">${t}${n!=null?` (${n})`:''}</button>`;
+  const badge=c=>c.estado==='pagado'?'<span class="st sg">Pagado ✓</span>':c.estado==='vencida'?`<span class="st sr">Vencida hace ${-c.dias} d</span>`:c.estado==='pronto'?`<span class="st sy">${c.dias===0?'Vence hoy':'Vence en '+c.dias+' d'}</span>`:`<span class="st sm">En ${c.dias} d</span>`;
+  el.innerHTML=`<div class="crm-head"><div class="crm-title">Cobros y cuotas<small>Se calcula solo a partir de tus ingresos: cada "Cliente nuevo" con cuotas y sus "Cuota / Abono" registrados con el mismo nombre.</small></div><button class="crm-btn" onclick="openIngModal()">+ Registrar ingreso</button></div>
+  <div class="kg" style="margin-bottom:14px">
+    <div class="kcard y"><div class="kl">Por cobrar</div><div class="kv">${fM(tot)}</div><div class="ks">${pend.length} cliente${pend.length!==1?'s':''} con saldo</div></div>
+    <div class="kcard${venc.length?' r':''}"><div class="kl">Vencido</div><div class="kv">${fM(venc.reduce((s,c)=>s+c.montoCuota,0))}</div><div class="ks">${venc.length} cuota${venc.length!==1?'s':''} atrasada${venc.length!==1?'s':''}</div></div>
+    <div class="kcard"><div class="kl">Próximos 7 días</div><div class="kv">${fM(pronto.reduce((s,c)=>s+c.montoCuota,0))}</div><div class="ks">${pronto.length} cuota${pronto.length!==1?'s':''}</div></div>
+    <div class="kcard g"><div class="kl">Cobrado este mes</div><div class="kv">${fM(cobradoMes)}</div><div class="ks">${MESES[hoy.getMonth()]}</div></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">${tb('pendientes','Con saldo',pend.length)}${tb('vencidas','Vencidas',venc.length)}${tb('pronto','Esta semana',pronto.length)}${tb('pagados','Pagados',all.length-pend.length)}${tb('todos','Todos',all.length)}</div>
+  <div class="tw"><div class="tbl-scroll">${list.length?`<table class="t"><thead><tr><th>Cliente</th><th>Programa</th><th>Total</th><th>Pagado</th><th>Saldo</th><th>Cuotas</th><th>Próximo pago</th><th>Estado</th><th></th></tr></thead><tbody>${list.map(c=>`<tr>
+    <td>${esc(c.nombre||'—')}</td><td>${esc(c.programa||'—')}</td><td>${fM(c.precio)}</td><td style="color:var(--ok)">${fM(c.pagado)}</td><td><b style="color:${c.pendiente>0?'var(--wn)':'var(--t3)'}">${fM(c.pendiente)}</b></td>
+    <td><div style="display:flex;align-items:center;gap:6px"><div class="crm-bar${c.pagadas>=c.cuotas?' ok':''}" style="width:60px"><div style="width:${Math.round(c.pagadas/c.cuotas*100)}%"></div></div><span class="crm-mini">${c.pagadas}/${c.cuotas}</span></div></td>
+    <td>${c.proxima?fD(c.proxima)+(c.pendiente>0?` <span class="crm-mini">(${fM(c.montoCuota)})</span>`:''):'—'}</td><td>${badge(c)}</td>
+    <td>${c.pendiente>0?`<div class="crm-row"><button class="crm-btn" style="padding:5px 10px;font-size:10px" onclick="crmRegistrarPago('${c.id}')">Registrar pago</button>${c.tel?`<a class="crm-btn2" style="padding:5px 9px;font-size:10px;text-decoration:none" target="_blank" href="https://wa.me/${String(c.tel).replace(/\D/g,'')}?text=${encodeURIComponent(`Hola ${(c.nombre||'').split(' ')[0]}! Te recuerdo que tu cuota ${c.pagadas+1} de ${c.cuotas} (${fM(c.montoCuota)}) ${c.estado==='vencida'?'venció el':'vence el'} ${fD(c.proxima)}. ¡Gracias!`)}">💬 Recordar</a>`:''}</div>`:''}</td>
+  </tr>`).join('')}</tbody></table>`:emptyEl(crmCobFiltro==='pendientes'?'Ningún cliente tiene saldo pendiente 🎉':'Sin registros')}</div></div>`;
+}
+function crmRegistrarPago(ingId){
+  const c=crmCalcCobros().find(x=>String(x.id)===String(ingId));if(!c)return;
+  openIngModal();setTipo('cuota');
+  document.getElementById('in-n').value=c.nombre||'';
+  document.getElementById('in-prog').value=c.programa||'';
+  document.getElementById('in-m').value=c.montoCuota||'';
+  document.getElementById('in-cn').value=c.pagadas+1;
+  document.getElementById('in-f').value=crmTodayISO();
+  document.getElementById('m-ing-t').textContent=`Pago de cuota — ${c.nombre}`;
+  calcCom();
+}
+const _crmSaveIngresoOrig=saveIngreso;
+saveIngreso=async function(){await _crmSaveIngresoOrig();crmRefreshActive();};
+
+// ═════════════════════════ OBJETIVOS ═════════════════════════════════
+const CRM_METRICAS=[['facturacion','💰 Facturación','$'],['cash','💵 Cash collected','$'],['leads','🧍 Leads','n'],['agendas','☎️ Agendas','n'],['cierres','✅ Ventas cerradas','n'],['close_rate','🎯 Close rate','%']];
+let crmObjMes=null;
+function crmMesKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function crmValorMetrica(key,mes){const[y,m]=mes.split('-').map(Number);return crmMetricas(KPI,crmFiltroMes(y,m-1))[key]||0;}
+function crmFmtMetrica(tipo,v){return tipo==='$'?fM(v):tipo==='%'?v+'%':Number(v||0).toLocaleString('es-ES');}
+function crmRenderObjetivos(){
+  const el=document.getElementById('crm-objetivos');if(!el)return;
+  if(!crmObjMes)crmObjMes=crmMesKey(new Date());
+  const opts=[];const b=new Date();b.setDate(1);for(let i=-6;i<=3;i++){const d=new Date(b.getFullYear(),b.getMonth()+i,1);opts.push(crmMesKey(d));}
+  const lbl=k=>{const[y,m]=k.split('-').map(Number);return MESES[m-1]+' '+y;};
+  const objs=CRM.objetivos.filter(o=>o.mes===crmObjMes);
+  el.innerHTML=`<div class="crm-head"><div class="crm-title">Objetivos del mes<small>Pon tus metas y el portal mide solo el avance con tus leads, agendas e ingresos.</small></div>
+    <div class="crm-row"><select class="crm-input" onchange="crmObjMes=this.value;crmRenderObjetivos()">${opts.map(k=>`<option value="${k}" ${k===crmObjMes?'selected':''}>${lbl(k)}</option>`).join('')}</select>
+    <button class="crm-btn2" onclick="crmCopiarObjetivos()">Copiar metas del mes anterior</button></div></div>
+  ${CRM.tablesOk?'':'<div class="crm-banner warn">Falta correr la migración de la base de datos para poder guardar objetivos.</div>'}
+  <div class="crm-objs">${CRM_METRICAS.map(([k,n,t])=>{const o=objs.find(x=>x.metrica===k);const meta=Number(o?.meta||0);const v=crmValorMetrica(k,crmObjMes);const pct=meta>0?Math.min(100,Math.round(v/meta*100)):0;
+    return`<div class="crm-obj"><div class="crm-obj-top"><span class="crm-obj-n">${n}</span>${meta>0?`<span class="st ${pct>=100?'sg':pct>=60?'sy':'sm'}">${pct}%</span>`:''}</div>
+      <div class="crm-obj-v">${crmFmtMetrica(t,v)} ${meta>0?`<small>de ${crmFmtMetrica(t,meta)}</small>`:''}</div>
+      <div class="crm-bar${pct>=100?' ok':''}" style="margin:8px 0 10px"><div style="width:${pct}%"></div></div>
+      <div class="crm-row"><span class="crm-mini">Meta${t==='$'&&(CRMCFG.moneda||'USD')!=='USD'?' (en USD)':''}:</span><input class="crm-input crm-obj-in" data-k="${k}" type="number" min="0" step="any" value="${meta||''}" placeholder="0" style="width:110px"></div></div>`;}).join('')}</div>
+  <div style="margin-top:14px"><button class="crm-btn" onclick="crmGuardarObjetivos(this)">Guardar objetivos de ${lbl(crmObjMes)}</button></div>`;
+}
+async function crmGuardarObjetivos(btn){
+  const rows=[...document.querySelectorAll('.crm-obj-in')].map(i=>({user_id:portalClientId,negocio:crmNeg(),mes:crmObjMes,metrica:i.dataset.k,meta:Number(i.value)||0}));
+  if(btn)btn.disabled=true;
+  const{error}=await sb.from('crm_objetivos').upsert(rows,{onConflict:'user_id,negocio,mes,metrica'});
+  if(btn)btn.disabled=false;
+  if(error){showToast('Error: '+error.message);return;}
+  await crmLoadExtra();crmRenderObjetivos();showToast('Objetivos guardados');
+}
+async function crmCopiarObjetivos(){
+  const[y,m]=crmObjMes.split('-').map(Number);const prev=crmMesKey(new Date(y,m-2,1));
+  const src=CRM.objetivos.filter(o=>o.mes===prev);
+  if(!src.length){showToast('El mes anterior no tiene metas');return;}
+  src.forEach(o=>{const i=document.querySelector(`.crm-obj-in[data-k="${o.metrica}"]`);if(i)i.value=o.meta||'';});
+  showToast('Metas copiadas — falta pulsar Guardar');
+}
+function crmObjMini(){
+  const mes=crmMesKey(new Date());const objs=CRM.objetivos.filter(o=>o.mes===mes&&Number(o.meta)>0);
+  if(!objs.length)return'';
+  return`<div class="dst" style="margin-top:4px"><span>🎯</span>Objetivos de ${MESES[new Date().getMonth()]} <a class="crm-lnk" style="margin-left:auto;letter-spacing:0;text-transform:none" href="javascript:crmGoSec('objetivos-m')">Ver todos →</a></div><div class="crm-mini-objs">${objs.map(o=>{const def=CRM_METRICAS.find(x=>x[0]===o.metrica);if(!def)return'';const v=crmValorMetrica(o.metrica,mes);const pct=Math.min(100,Math.round(v/Number(o.meta)*100));return`<div class="crm-obj" style="padding:10px 12px"><div class="crm-obj-top" style="margin-bottom:4px"><span class="crm-mini">${def[1]}</span><b style="font-size:10px;color:${pct>=100?'var(--ok)':'var(--gold)'}">${pct}%</b></div><div style="font-size:12px;font-weight:700">${crmFmtMetrica(def[2],v)} <span class="crm-mini">/ ${crmFmtMetrica(def[2],o.meta)}</span></div><div class="crm-bar${pct>=100?' ok':''}" style="margin-top:6px;height:5px"><div style="width:${pct}%"></div></div></div>`;}).join('')}</div>`;
+}
+
+// ═════════════════════ MONEDA + extras en Operaciones ════════════════
+function crmOpsExtras(){
+  const bar=document.querySelector('#ksec-ops .pb-bar');
+  if(bar&&!document.getElementById('crm-moneda')){
+    const w=document.createElement('span');w.className='crm-mon';
+    w.innerHTML=`Moneda <select id="crm-moneda" class="msel" onchange="crmSetMoneda()">${CRM_MONEDAS.map(([c,n])=>`<option value="${c}">${c} — ${n}</option>`).join('')}</select><span id="crm-tasa-wrap">1 USD = <input id="crm-tasa" class="msel" type="number" step="any" min="0" onchange="crmSetMoneda()"></span>`;
+    bar.appendChild(w);bar.style.flexWrap='wrap';
+  }
+  const ms=document.getElementById('crm-moneda');if(ms){ms.value=CRMCFG.moneda||'USD';document.getElementById('crm-tasa').value=CRMCFG.tasa||1;document.getElementById('crm-tasa-wrap').style.display=ms.value==='USD'?'none':'inline';}
+  const al=document.getElementById('ops-alerts');if(al)al.innerHTML=crmObjMini();
+}
+async function crmSetMoneda(){
+  const m=document.getElementById('crm-moneda').value;let t=Number(document.getElementById('crm-tasa').value)||1;
+  if(m==='USD')t=1;else if(t===1&&CRMCFG.moneda!==m){const v=prompt(`¿Cuántos ${m} equivalen a 1 USD?`,'');if(v===null){crmOpsExtras();return;}t=Number(String(v).replace(',','.'))||1;}
+  window.CRMCFG={...CRMCFG,moneda:m,tasa:t};
+  const{error}=await sb.from('crm_config').upsert({user_id:portalClientId,negocio:crmNeg(),moneda:m,tasa:t,updated_at:new Date().toISOString()},{onConflict:'user_id,negocio'});
+  if(error)showToast('Se aplicó solo en esta sesión: '+error.message);else showToast('Moneda actualizada');
+  renderOps();
+}
+const _crmRenderOpsOrig=renderOps;
+renderOps=function(){_crmRenderOpsOrig();try{crmOpsExtras();}catch(e){console.warn(e);}};
+
+// ═════════════════════════ INTEGRACIONES ═════════════════════════════
+const CRM_WH=`${SUPA_URL}/functions/v1/crm-webhooks`;
+function crmInteg(p){return CRM.integ.find(i=>i.provider===p);}
+async function crmCall(action,provider,extra){
+  const{data,error}=await sb.functions.invoke('crm-integraciones',{body:{action,provider,user_id:portalClientId,negocio:crmNeg(),...(extra||{})}});
+  if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m;}catch(e){}if(/Failed to send|FunctionsFetchError|not found/i.test(m))m='Las funciones del servidor aún no están instaladas en Supabase.';throw new Error(m);}
+  if(data?.error)throw new Error(data.error);
+  return data;
+}
+async function crmAccion(btn,fn){
+  if(btn)btn.disabled=true;CRM.msg=null;
+  try{await fn();}catch(e){CRM.msg={t:'err',m:e.message};}
+  if(btn)btn.disabled=false;
+  await crmLoadExtra();crmRenderIntegraciones();
+}
+function crmPill(row){
+  if(!row||row.status==='disconnected')return'<span class="crm-pill off">● No conectado</span>';
+  if(row.status==='error')return'<span class="crm-pill err">● Error</span>';
+  return'<span class="crm-pill on">● Conectado</span>';
+}
+function crmStats(row){if(!row||row.status!=='connected')return'';return`<div class="crm-mini">Último dato recibido: <b>${crmHace(row.last_event_at)}</b> · ${row.eventos_total||0} recibido${row.eventos_total===1?'':'s'}${row.cuenta?' · Cuenta: '+esc(row.cuenta):''}</div>`;}
+function crmCopy(id){const i=document.getElementById(id);if(!i)return;navigator.clipboard?.writeText(i.value).then(()=>showToast('Enlace copiado ✓'),()=>{i.select();document.execCommand('copy');showToast('Enlace copiado ✓');});}
+let crmMC={estado:'Lead Magnet',etiqueta:'',fuente:'',contenido:''};
+function crmManychatUrl(row){if(!row?.webhook_token)return'';const p=new URLSearchParams({t:row.webhook_token});if(crmMC.estado)p.set('estado',crmMC.estado);if(crmMC.etiqueta)p.set('etiqueta',crmMC.etiqueta);if(crmMC.fuente)p.set('fuente',crmMC.fuente);if(crmMC.contenido)p.set('contenido',crmMC.contenido);return`${CRM_WH}/manychat?${p.toString()}`;}
+function crmMCUpdate(){['estado','etiqueta','fuente','contenido'].forEach(k=>{const e=document.getElementById('mc-'+k);if(e)crmMC[k]=e.value.trim();});const u=document.getElementById('mc-url');if(u)u.value=crmManychatUrl(crmInteg('manychat'));}
+function crmRenderIntegraciones(){
+  const el=document.getElementById('crm-integ');if(!el)return;
+  const neg=curNeg?` de <b>${esc(curNeg)}</b>`:'';
+  const cal=crmInteg('calendly'),mc=crmInteg('manychat'),cc=crmInteg('calcom');
+  const on=r=>r&&r.status==='connected';
+  const banner=CRM.msg?`<div class="crm-banner ${CRM.msg.t}">${esc(CRM.msg.m)}</div>`:'';
+  el.innerHTML=`<div class="crm-head"><div class="crm-title">Integraciones${neg}<small>Conecta tus herramientas y los leads y agendas entrarán solos a este CRM.${curNeg?' Cada negocio tiene sus propias conexiones.':''}</small></div></div>
+  ${CRM.tablesOk?'':'<div class="crm-banner warn">Falta correr la migración de la base de datos (paso 2 de la guía) para activar las integraciones.</div>'}
+  ${banner}
+  <div class="crm-icards">
+
+  <div class="crm-icard${on(cal)?' on':''}">
+    <div class="crm-icard-h"><div class="crm-ilogo">📅</div><div style="flex:1"><div class="crm-iname">Calendly</div>${crmPill(cal)}</div></div>
+    <div class="crm-idesc">Cada vez que alguien agende contigo, se crea la <b>agenda</b> y el <b>lead</b> pasa a "Agendado". Si cancela o reprograma, también se actualiza.</div>
+    ${crmStats(cal)}
+    ${on(cal)?`<div class="crm-row"><button class="crm-btn-danger" onclick="if(confirm('¿Desconectar Calendly? Tus leads y agendas NO se borran.'))crmAccion(this,()=>crmCall('desconectar','calendly'))">Desconectar</button></div>`
+      :`<div class="crm-row"><button class="crm-btn" onclick="crmConectarCalendly(this)">${cal?.status==='error'?'Reintentar conexión':'Conectar Calendly'}</button></div><div class="crm-mini">Te llevará a Calendly para autorizar y volverás aquí solo. Requiere plan <b>Standard</b> o superior de Calendly.</div>`}
+  </div>
+
+  <div class="crm-icard${on(mc)?' on':''}">
+    <div class="crm-icard-h"><div class="crm-ilogo">🤖</div><div style="flex:1"><div class="crm-iname">ManyChat</div>${crmPill(mc)}</div></div>
+    <div class="crm-idesc">Cuando alguien escriba la palabra clave o pida tu lead magnet, ManyChat lo manda aquí como <b>lead</b> con su @, teléfono y etiqueta. Si ya existe, lo actualiza.</div>
+    ${crmStats(mc)}
+    ${on(mc)?`
+      <div class="crm-gen">
+        <div><label>Estado del lead</label><select id="mc-estado" class="crm-input" onchange="crmMCUpdate()"><option value="">(no cambiar)</option>${CRM_ESTADOS.map(e=>`<option ${e===crmMC.estado?'selected':''}>${e}</option>`).join('')}</select></div>
+        <div><label>Fuente</label><select id="mc-fuente" class="crm-input" onchange="crmMCUpdate()"><option value="">Instagram Orgánico</option>${CRM_FUENTES.map(f=>`<option ${f===crmMC.fuente?'selected':''}>${f}</option>`).join('')}</select></div>
+        <div><label>Etiqueta (ej. nombre del lead magnet)</label><input id="mc-etiqueta" class="crm-input" value="${esc(crmMC.etiqueta)}" oninput="crmMCUpdate()" placeholder="Guía gratis"></div>
+        <div><label>¿De qué contenido viene?</label><input id="mc-contenido" class="crm-input" value="${esc(crmMC.contenido)}" oninput="crmMCUpdate()" placeholder="Reel del lunes"></div>
+      </div>
+      <div class="crm-urlbox"><input id="mc-url" readonly value="${esc(crmManychatUrl(mc))}"><button class="crm-btn" onclick="crmCopy('mc-url')">Copiar</button></div>
+      <ol class="crm-steps">
+        <li>Arriba elige el estado y la etiqueta para este flujo y pulsa <b>Copiar</b>.</li>
+        <li>En ManyChat abre el flujo (ej. la automatización de la palabra clave) y agrega <b>Acción → Solicitud externa</b> (External Request).</li>
+        <li>Método <b>POST</b>, pega el enlace en <b>URL de solicitud</b>.</li>
+        <li>En <b>Cuerpo</b> elige JSON y pulsa <b>Agregar datos completos del contacto</b> (Add Full Contact Data).</li>
+        <li>Pulsa <b>Probar solicitud</b>: debe salir respuesta 200 y el lead aparecerá aquí. Publica el flujo.</li>
+      </ol>
+      <div class="crm-mini">¿Varios lead magnets? Genera un enlace distinto para cada flujo cambiando la etiqueta.</div>
+      <div class="crm-row"><a class="crm-btn2" href="https://app.manychat.com/" target="_blank" style="text-decoration:none">Abrir ManyChat ↗</a><button class="crm-btn2" onclick="if(confirm('Se generará un enlace nuevo y el anterior dejará de funcionar. Tendrás que pegarlo de nuevo en ManyChat. ¿Seguir?'))crmAccion(this,()=>crmCall('regenerar_enlace','manychat'))">Generar enlace nuevo</button><button class="crm-btn-danger" onclick="if(confirm('¿Desconectar ManyChat? Tus leads NO se borran.'))crmAccion(this,()=>crmCall('desconectar','manychat'))">Desconectar</button></div>`
+      :`<div class="crm-row"><button class="crm-btn" onclick="crmAccion(this,()=>crmCall('crear_enlace','manychat'))">Activar ManyChat</button></div><div class="crm-mini">Se crea un enlace único para este negocio. Luego te mostramos los 5 pasos para pegarlo en ManyChat.</div>`}
+  </div>
+
+  <div class="crm-icard${on(cc)?' on':''}">
+    <div class="crm-icard-h"><div class="crm-ilogo">🗓️</div><div style="flex:1"><div class="crm-iname">Cal.com</div>${crmPill(cc)}</div></div>
+    <div class="crm-idesc">Igual que Calendly, pero para Cal.com: cada reserva crea la <b>agenda</b> y el <b>lead</b>, y las cancelaciones se marcan solas.</div>
+    ${crmStats(cc)}
+    ${on(cc)?`
+      <div class="crm-urlbox"><input id="cc-url" readonly value="${esc(cc.webhook_token?`${CRM_WH}/calcom?t=${cc.webhook_token}`:'')}"><button class="crm-btn" onclick="crmCopy('cc-url')">Copiar</button></div>
+      <ol class="crm-steps">
+        <li>Pulsa <b>Copiar</b> y luego <b>Abrir Cal.com</b>.</li>
+        <li>En <b>Webhooks</b> pulsa <b>Nuevo</b> y pega el enlace en <b>URL del suscriptor</b>.</li>
+        <li>Deja marcados <b>Reserva creada</b>, <b>Reserva cancelada</b> y <b>Reserva reprogramada</b>. Guarda.</li>
+      </ol>
+      <div class="crm-row"><a class="crm-btn2" href="https://app.cal.com/settings/developer/webhooks" target="_blank" style="text-decoration:none">Abrir Cal.com ↗</a><button class="crm-btn-danger" onclick="if(confirm('¿Desconectar Cal.com? Tus agendas NO se borran.'))crmAccion(this,()=>crmCall('desconectar','calcom'))">Desconectar</button></div>`
+      :`<div class="crm-row"><button class="crm-btn" onclick="crmAccion(this,()=>crmCall('crear_enlace','calcom'))">Activar Cal.com</button></div>`}
+  </div>
+
+  <div class="crm-icard" style="opacity:.75">
+    <div class="crm-icard-h"><div class="crm-ilogo">📸</div><div style="flex:1"><div class="crm-iname">Instagram (Meta)</div><span class="crm-pill soon">● Próximamente</span></div></div>
+    <div class="crm-idesc">Métricas reales de tus reels e historias directo desde Instagram, sin anotarlas a mano. Estamos terminando la aprobación con Meta.</div>
+  </div>
+
+  </div>`;
+}
+async function crmConectarCalendly(btn){
+  if(btn)btn.disabled=true;CRM.msg=null;
+  try{
+    const r=await crmCall('conectar_calendly','calendly',{return_to:location.href.split('?')[0].split('#')[0]});
+    sessionStorage.setItem('crm_return',JSON.stringify({cid:portalClientId,neg:curNeg||null}));
+    location.href=r.url;
+  }catch(e){CRM.msg={t:'err',m:e.message};if(btn)btn.disabled=false;crmRenderIntegraciones();}
+}
+async function crmHandleReturn(){
+  const p=new URLSearchParams(location.search);const integ=p.get('integ');if(!integ)return;
+  const ok=p.get('ok')==='1';const msg=p.get('msg')||'';
+  history.replaceState(null,'',location.pathname);
+  let back=null;try{back=JSON.parse(sessionStorage.getItem('crm_return')||'null');}catch(e){}
+  sessionStorage.removeItem('crm_return');
+  CRM.msg=ok?{t:'ok',m:'✅ Calendly quedó conectado. Las próximas agendas entrarán solas.'}:{t:'err',m:'No se pudo conectar Calendly: '+(msg||'inténtalo de nuevo.')};
+  if(!back||!CU)return;
+  portalClientId=back.cid;curNeg=back.neg||null;
+  const chip=document.getElementById('kpi-neg-chip');
+  if(chip){if(curNeg){chip.textContent='👤 '+curNeg+'  ⇄';chip.style.display='inline-block';}else chip.style.display='none';}
+  await loadKPIData();showScreen('s-kpi');document.getElementById('msel').value=now.getMonth().toString();
+  crmGoSec('integ-m');
+}
+
+// ═════════════════════════ VISTA HOLDING ═════════════════════════════
+let crmHold={modo:'month',mes:new Date().getMonth(),data:null,uid:null};let crmHoldChart=null;
+async function crmRenderHolding(force){
+  const el=document.getElementById('crm-holding');if(!el)return;
+  const uid=portalClientId;const negs=NEGOCIOS[uid]||[];
+  if(negs.length<2){el.innerHTML=emptyEl('La vista Holding aparece cuando la cuenta maneja varios negocios.');return;}
+  if(force||!crmHold.data||crmHold.uid!==uid){
+    el.innerHTML='<div class="crm-mini" style="padding:20px">Cargando todos los negocios…</div>';
+    const q=t=>sb.from(t).select('*').eq('user_id',uid);
+    const[l,a,i,g,p,c]=await Promise.all([q('leads'),q('agendas'),q('ingresos'),q('gastos'),q('programas'),sb.from('crm_config').select('*').eq('user_id',uid)]);
+    crmHold.data={leads:l.data||[],agendas:a.data||[],ingresos:i.data||[],gastos:g.data||[],programas:p.data||[],config:c.data||[]};crmHold.uid=uid;
+  }
+  const D=crmHold.data;
+  const filtro=crmHold.modo==='month'?crmFiltroMes(CY,crmHold.mes):crmHold.modo==='year'?crmFiltroAnio(CY):()=>true;
+  const por=(arr,n)=>arr.filter(x=>x.negocio===n);
+  const rows=negs.map(n=>{const m=crmMetricas({ingresos:por(D.ingresos,n),gastos:por(D.gastos,n),leads:por(D.leads,n),agendas:por(D.agendas,n),programas:por(D.programas,n)},filtro);const pct=Number(D.config.find(c=>c.negocio===n)?.porcentaje||0);return{n,...m,pct,holding:Math.round(m.cash*pct/100)};});
+  const T=rows.reduce((s,r)=>{['facturacion','cash','gastos','balance','leads','agendas','cierres','holding'].forEach(k=>s[k]=(s[k]||0)+r[k]);return s;},{});
+  const cr=T.agendas?Math.round(T.cierres/T.agendas*100):0;
+  const pb=(m,t)=>`<button class="pb${crmHold.modo===m?' active':''}" onclick="crmHold.modo='${m}';crmRenderHolding()">${t}</button>`;
+  el.innerHTML=`<div class="crm-head"><div class="crm-title">Vista Holding<small>Todos tus negocios juntos. Pon el % que te corresponde de cada uno para ver tu ingreso como holding.</small></div><button class="crm-btn2" onclick="crmRenderHolding(true)">↻ Actualizar</button></div>
+  <div class="pb-bar" style="margin-bottom:14px">${pb('month','Mes')}<select class="msel" style="display:${crmHold.modo==='month'?'inline-block':'none'}" onchange="crmHold.mes=+this.value;crmRenderHolding()">${MESES.map((m,i)=>`<option value="${i}" ${i===crmHold.mes?'selected':''}>${m}</option>`).join('')}</select>${pb('year','Anual '+CY)}${pb('life','Lifetime')}</div>
+  <div class="kg" style="margin-bottom:14px">
+    <div class="kcard"><div class="kl">Facturación total</div><div class="kv">${fM(T.facturacion)}</div><div class="ks">${negs.length} negocios</div></div>
+    <div class="kcard"><div class="kl">Cash collected</div><div class="kv">${fM(T.cash)}</div><div class="ks">Real cobrado</div></div>
+    <div class="kcard"><div class="kl">Gastos</div><div class="kv">${fM(T.gastos)}</div><div class="ks">Balance ${fM(T.balance)}</div></div>
+    <div class="kcard g"><div class="kl">Tu ingreso holding</div><div class="kv">${fM(T.holding)}</div><div class="ks">Según el % de cada negocio</div></div>
+    <div class="kcard"><div class="kl">Leads · Agendas</div><div class="kv">${T.leads} · ${T.agendas}</div><div class="ks">Close rate ${cr}%</div></div>
+  </div>
+  <div class="tw" style="margin-bottom:14px"><div class="tbl-scroll"><table class="t"><thead><tr><th>Negocio</th><th>Facturación</th><th>Cash</th><th>Gastos</th><th>Balance</th><th>Leads</th><th>Agendas</th><th>Cierres</th><th>Close</th><th>% holding</th><th>Tu ingreso</th><th></th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td><b>${esc(r.n)}</b></td><td>${fM(r.facturacion)}</td><td>${fM(r.cash)}</td><td>${fM(r.gastos)}</td><td style="color:${r.balance>=0?'var(--ok)':'var(--er)'}">${fM(r.balance)}</td><td>${r.leads}</td><td>${r.agendas}</td><td>${r.cierres}</td><td>${r.close_rate}%</td>
+    <td><input class="crm-input crm-pct" type="number" min="0" max="100" step="any" value="${r.pct||''}" placeholder="0" onchange="crmSetPct(${i},this.value)">%</td><td><b style="color:var(--gold)">${fM(r.holding)}</b></td>
+    <td><button class="crm-btn2" style="padding:4px 9px;font-size:10px" onclick="crmAbrirNegocio(${i})">Abrir →</button></td></tr>`).join('')}
+  <tr style="background:var(--d3)"><td><b>TOTAL</b></td><td><b>${fM(T.facturacion)}</b></td><td><b>${fM(T.cash)}</b></td><td>${fM(T.gastos)}</td><td><b>${fM(T.balance)}</b></td><td>${T.leads}</td><td>${T.agendas}</td><td>${T.cierres}</td><td>${cr}%</td><td></td><td><b style="color:var(--gold)">${fM(T.holding)}</b></td><td></td></tr>
+  </tbody></table></div></div>
+  <div class="tw"><div style="padding:12px 16px;border-bottom:1px solid var(--br);font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1px">Facturación y cash por negocio</div><div style="padding:13px;position:relative;height:220px"><canvas id="crm-hold-chart"></canvas></div></div>`;
+  if(crmHoldChart)crmHoldChart.destroy();
+  const conv=v=>(CRMCFG.moneda||'USD')==='USD'?v:Math.round(v*(Number(CRMCFG.tasa)||1));
+  crmHoldChart=new Chart(document.getElementById('crm-hold-chart'),{type:'bar',data:{labels:rows.map(r=>r.n),datasets:[{label:'Facturación',data:rows.map(r=>conv(r.facturacion)),backgroundColor:'rgba(201,168,76,0.6)',borderColor:'#C9A84C',borderWidth:1,borderRadius:3},{label:'Cash',data:rows.map(r=>conv(r.cash)),backgroundColor:'rgba(29,158,117,0.5)',borderColor:'#1D9E75',borderWidth:1,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#999',font:{family:'Poppins',size:10}}}},scales:{x:{ticks:{color:'#888',font:{family:'Poppins',size:10}},grid:{display:false}},y:{ticks:{color:'#666',font:{family:'Poppins',size:9}},grid:{color:'rgba(128,128,128,0.05)'}}}}});
+}
+async function crmSetPct(i,v){
+  const n=(NEGOCIOS[portalClientId]||[])[i];if(n==null)return;const pct=Math.max(0,Math.min(100,Number(v)||0));
+  const{error}=await sb.from('crm_config').upsert({user_id:portalClientId,negocio:n,porcentaje:pct,updated_at:new Date().toISOString()},{onConflict:'user_id,negocio'});
+  if(error){showToast('Error: '+error.message);return;}
+  const c=crmHold.data.config.find(x=>x.negocio===n);if(c)c.porcentaje=pct;else crmHold.data.config.push({negocio:n,porcentaje:pct});
+  crmRenderHolding();showToast(`${n}: ${pct}% guardado`);
+}
+async function crmAbrirNegocio(i){
+  const n=(NEGOCIOS[portalClientId]||[])[i];if(n==null)return;curNeg=n;
+  const chip=document.getElementById('kpi-neg-chip');if(chip){chip.textContent='👤 '+n+'  ⇄';chip.style.display='inline-block';}
+  await loadKPIData();crmGoSec('ops');
+}
+
 </script>
 </body>
 </html>
