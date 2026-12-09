@@ -1697,6 +1697,13 @@ async function adminOpenKPI(clientId){
   // Reset content counters to avoid showing previous user's data
   ['dc-leads-total','dc-leads-reels','dc-leads-hist','dc-ventas-total'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='0';});
   renderOps();renderContentReels();renderViralidad();
+  crmRedrawSection();
+}
+
+function crmRedrawSection(){
+  const s=document.querySelector('.kpi-section.active');if(!s)return;
+  const sec=s.id.replace(/^ksec-/,'');
+  if(sec!=='ops')showKpiSec(sec,document.querySelector('.ksi-item.active'));
 }
 
 async function openPanelGeneral(clientId){
@@ -1809,6 +1816,7 @@ async function openKPI(clientId){
   renderOps();
   renderContentReels();
   renderViralidad();
+  crmRedrawSection();
 }
 
 async function loadKPIData(){
@@ -3539,7 +3547,7 @@ function crmRenderIntegraciones(){
       <ol class="crm-steps">
         <li>Pulsa <b>Copiar</b> y luego <b>Abrir Cal.com</b>.</li>
         <li>En <b>Webhooks</b> pulsa <b>Nuevo</b> y pega el enlace en <b>URL del suscriptor</b>.</li>
-        <li>Deja marcados <b>Reserva creada</b>, <b>Reserva cancelada</b> y <b>Reserva reprogramada</b>. Guarda.</li>
+        <li>Deja solo <b>Reserva Creada</b> y <b>Reserva cancelada</b> (las reprogramaciones llegan solas como reserva creada). Guarda.</li>
       </ol>
       <div class="crm-row"><a class="crm-btn2" href="https://app.cal.com/settings/developer/webhooks" target="_blank" style="text-decoration:none">Abrir Cal.com ↗</a><button class="crm-btn-danger" onclick="if(confirm('¿Desconectar Cal.com? Tus agendas NO se borran.'))crmAccion(this,()=>crmCall('desconectar','calcom'))">Desconectar</button></div>`
       :`<div class="crm-row"><button class="crm-btn" onclick="crmAccion(this,()=>crmCall('crear_enlace','calcom'))">Activar Cal.com</button></div>`}
