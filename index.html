@@ -3874,12 +3874,13 @@ function crmRenderEquipo(){
   const chip=(t,v)=>v?`<span class="crm-pill">${t} ${v}${t==='Fijo'?'':'%'}</span>`:'';
   el.innerHTML=`<div class="crm-head"><div class="crm-title">Tu equipo<small>Quién trabaja contigo y cuánto se lleva. Con esto el portal calcula las comisiones de cada mes solo.</small></div><button class="crm-btn" onclick="crmAbrirMiembro()">+ Agregar miembro</button></div>
   <div class="crm-banner ok" style="line-height:1.7"><b>Cómo se calcula:</b><br>
-  • <b>% cuando agenda</b> (setter): sobre lo que se cobra de las ventas que esa persona agendó.<br>
-  • <b>% cuando cierra</b> (closer): sobre lo que se cobra de las ventas que esa persona cerró.<br>
-  • <b>% de todas las ventas</b>: sobre todo lo cobrado en el mes (ideal para un manager).<br>
+  Todo se calcula sobre el <b>cash collected</b> (lo que realmente se cobró en el mes). Al elegir el rol, el portal te pide solo el % que aplica:<br>
+  • <b>Setter</b>: % de lo cobrado de las ventas que agendó.<br>
+  • <b>Closer</b>: % de lo cobrado de las ventas que cerró.<br>
+  • <b>Manager / Coordinador</b>: % de todo lo cobrado en el mes.<br>
   Las cuotas que se cobran después también suman comisión a quien agendó y cerró esa venta.</div>
   ${CRM.equipo.length?CRM.equipo.map(m=>`<div class="pc-card"${m.activo===false?' style="opacity:.5"':''}><div><div class="pc-n">${esc(m.nombre)} <span class="crm-tag">${esc(m.rol||'Equipo')}</span>${m.activo===false?' <span class="crm-mini">(inactivo)</span>':''}</div>
-    <div class="pc-m" style="margin-top:5px">${chip('Agenda',crmPct(m.pct_setter))}${chip('Cierra',crmPct(m.pct_closer))}${chip('Todas',crmPct(m.pct_general))}${m.fijo?`<span class="crm-pill">Fijo ${fM(m.fijo)}</span>`:''}${!crmPct(m.pct_setter)&&!crmPct(m.pct_closer)&&!crmPct(m.pct_general)&&!m.fijo?'<span class="crm-mini">Sin porcentajes todavía</span>':''}</div></div>
+    <div class="pc-m" style="margin-top:5px">${chip('Agenda',crmPct(m.pct_setter))}${chip('Cierra',crmPct(m.pct_closer))}${chip('Todo el cash',crmPct(m.pct_general))}${m.fijo?`<span class="crm-pill">Fijo ${fM(m.fijo)}</span>`:''}${!crmPct(m.pct_setter)&&!crmPct(m.pct_closer)&&!crmPct(m.pct_general)&&!m.fijo?'<span class="crm-mini">Sin porcentajes todavía</span>':''}</div></div>
     <div class="crm-row"><button class="crm-btn2" onclick="crmAbrirMiembro('${m.id}')">Editar</button><button class="bd" onclick="crmBorrarMiembro('${m.id}')">✕</button></div></div>`).join(''):emptyEl('Agrega a tu setter, closer o a quien cobre comisión')}
   <label class="crm-check"><input type="checkbox" ${CRMCFG.comision_neto?'checked':''} onchange="crmSetNeto(this.checked)"> Calcular comisiones sobre el cash <b>neto</b> (descontando la comisión de la pasarela de pago)</label>`;
 }
@@ -3890,18 +3891,27 @@ function crmModalMiembro(){
   <input type="hidden" id="eq-id">
   <div class="fg"><div class="fr"><label>Nombre</label><input id="eq-nom" placeholder="Ej: Santiago"></div>
   <div class="fr"><label>Rol</label><select id="eq-rol" onchange="crmRolHint()">${CRM_ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div></div>
-  <div class="fg"><div class="fr"><label>% cuando agenda (setter)</label><input type="number" id="eq-ps" min="0" max="100" step="any" placeholder="0"></div>
-  <div class="fr"><label>% cuando cierra (closer)</label><input type="number" id="eq-pc" min="0" max="100" step="any" placeholder="0"></div></div>
-  <div class="fg"><div class="fr"><label>% de todas las ventas</label><input type="number" id="eq-pg" min="0" max="100" step="any" placeholder="0"></div>
+  <div class="ibox" id="eq-hint" style="margin:4px 0 10px"></div>
+  <div class="fg crm-eq-pcts">
+  <div class="fr" id="eq-ps-w"><label id="eq-ps-l">% de comisión</label><input type="number" id="eq-ps" min="0" max="100" step="any" placeholder="Ej: 5"></div>
+  <div class="fr" id="eq-pc-w"><label id="eq-pc-l">% de comisión</label><input type="number" id="eq-pc" min="0" max="100" step="any" placeholder="Ej: 10"></div>
+  <div class="fr" id="eq-pg-w"><label id="eq-pg-l">% de comisión</label><input type="number" id="eq-pg" min="0" max="100" step="any" placeholder="Ej: 3"></div>
   <div class="fr"><label>Fijo mensual (USD, opcional)</label><input type="number" id="eq-fijo" min="0" step="any" placeholder="0"></div></div>
   <div class="fr"><label>Estado</label><select id="eq-act"><option value="1">Activo</option><option value="0">Inactivo (ya no cobra comisión)</option></select></div>
-  <div class="ibox" id="eq-hint" style="margin:8px 0"></div>
-  <button class="bp" onclick="crmGuardarMiembro()">Guardar</button></div></div>`;
+  <button class="bp" style="margin-top:10px" onclick="crmGuardarMiembro()">Guardar</button></div></div>`;
   document.body.appendChild(d);
 }
+// Qué porcentajes pide cada rol (ps = agenda, pc = cierra, pg = todo el cash del mes)
+const CRM_ROL_CAMPOS={'Setter':['ps'],'Closer':['pc'],'Setter + Closer':['ps','pc'],'Manager / Coordinador':['pg'],'Otro':['ps','pc','pg']};
 function crmRolHint(){
-  const r=document.getElementById('eq-rol').value;
-  const h={'Setter':'Llena <b>% cuando agenda</b>. Ej: 10% de lo que se cobre de cada venta que agendó.','Closer':'Llena <b>% cuando cierra</b>. Ej: 10% de lo que se cobre de cada venta que cerró.','Setter + Closer':'Llena los dos porcentajes: cobra por lo que agenda y por lo que cierra.','Manager / Coordinador':'Llena <b>% de todas las ventas</b>: cobra sobre todo lo cobrado en el mes.','Otro':'Pon el porcentaje que corresponda o solo un fijo mensual.'}[r];
+  const r=document.getElementById('eq-rol').value;const campos=CRM_ROL_CAMPOS[r]||['ps','pc','pg'];const solo=campos.length===1;
+  const lbl={ps:solo?'% de comisión sobre el cash de lo que agenda':'% sobre lo que agenda (como setter)',pc:solo?'% de comisión sobre el cash de lo que cierra':'% sobre lo que cierra (como closer)',pg:solo?'% de comisión sobre todo el cash del mes':'% sobre todo el cash del mes'};
+  ['ps','pc','pg'].forEach(k=>{document.getElementById('eq-'+k+'-w').style.display=campos.includes(k)?'':'none';document.getElementById('eq-'+k+'-l').textContent=lbl[k];});
+  const h={'Setter':'Cobra un % del cash collected de las ventas que <b>él agendó</b>. Ej: 5% → si este mes se cobraron $10.000 de sus agendas, se lleva $500.',
+   'Closer':'Cobra un % del cash collected de las ventas que <b>él cerró</b>. Ej: 10% → si este mes se cobraron $10.000 de sus cierres, se lleva $1.000.',
+   'Setter + Closer':'Hace las dos cosas: pon un % por lo que agenda y otro por lo que cierra (pueden ser iguales). Si agenda y cierra la misma venta, cobra ambos.',
+   'Manager / Coordinador':'Cobra un % de <b>todo</b> el cash collected del mes, sin importar quién agendó o cerró. Ej: 3% de $20.000 = $600.',
+   'Otro':'Llena solo lo que aplique, o deja todo en 0 y pon un fijo mensual.'}[r];
   document.getElementById('eq-hint').innerHTML=h||'';
 }
 function crmAbrirMiembro(id,nombre){
@@ -3918,7 +3928,8 @@ async function crmGuardarMiembro(){
   const nombre=g('eq-nom').trim();if(!nombre){showToast('Pon el nombre');return;}
   const id=g('eq-id');
   if(CRM.equipo.some(m=>crmK(m.nombre)===crmK(nombre)&&String(m.id)!==String(id))){showToast('Ya hay alguien con ese nombre en el equipo');return;}
-  const o={user_id:portalClientId,negocio:crmNeg(),nombre,rol:g('eq-rol'),pct_setter:Math.min(100,n(g('eq-ps'))),pct_closer:Math.min(100,n(g('eq-pc'))),pct_general:Math.min(100,n(g('eq-pg'))),fijo:n(g('eq-fijo')),activo:g('eq-act')==='1'};
+  const campos=CRM_ROL_CAMPOS[g('eq-rol')]||['ps','pc','pg'];const pv=k=>campos.includes(k)?Math.min(100,n(g('eq-'+k))):0;
+  const o={user_id:portalClientId,negocio:crmNeg(),nombre,rol:g('eq-rol'),pct_setter:pv('ps'),pct_closer:pv('pc'),pct_general:pv('pg'),fijo:n(g('eq-fijo')),activo:g('eq-act')==='1'};
   const r=id?await sb.from('crm_equipo').update(o).eq('id',id):await sb.from('crm_equipo').insert(o);
   if(r.error){showToast('Error: '+r.error.message);return;}
   closeM('m-equipo');await crmLoadEquipo();crmFillRespList();crmRenderEquipo();showToast('Equipo guardado');
