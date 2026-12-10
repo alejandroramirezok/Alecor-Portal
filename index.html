@@ -997,7 +997,7 @@ table.t tr:hover td{background:var(--d2)}
 <div class="ov" id="m-gasto"><div class="modal"><div class="mh"><h3 id="m-gas-t">Nuevo Gasto</h3><button class="mc" onclick="closeM('m-gasto')">✕</button></div><div class="mb"><input type="hidden" id="gas-idx"><div class="fg"><div class="fr"><label>Detalle</label><input id="g-d"></div><div class="fr"><label>Fecha</label><input type="date" id="g-f"></div></div><div class="fg"><div class="fr"><label>Monto ($)</label><input type="number" id="g-m"></div><div class="fr"><label>Categoría</label><select id="g-cat"><option>Herramientas</option><option>Publicidad</option><option>Educación</option><option>Equipo</option><option>Servicios</option><option>Otro</option></select></div></div><div class="fr"><label>Descripción</label><input id="g-desc"></div><button class="bp" onclick="saveGasto()">Guardar</button></div></div></div>
 
 <!-- WIN -->
-<div class="ov" id="m-win"><div class="modal"><div class="mh"><h3>Nueva Win</h3><button class="mc" onclick="closeM('m-win')">✕</button></div><div class="mb"><div class="fg"><div class="fr"><label>Cliente</label><input id="w-cl"></div><div class="fr"><label>Fecha</label><input type="date" id="w-f"></div></div><div class="fr"><label>Win / Resultado</label><textarea id="w-t" rows="3" style="resize:none"></textarea></div><div class="fg"><div class="fr"><label>Grandeza</label><select id="w-g"><option>Grande</option><option>Media</option><option>Pequeña</option></select></div><div class="fr"><label>¿Usada en historias?</label><select id="w-u"><option value="No">No</option><option value="Si">Sí</option></select></div></div><button class="bp" onclick="saveWin()">Guardar</button></div></div></div>
+<div class="ov" id="m-win"><div class="modal"><div class="mh"><h3>Nueva Win</h3><button class="mc" onclick="closeM('m-win')">✕</button></div><div class="mb"><div class="fg"><div class="fr"><label>Cliente</label><input id="w-cl"></div><div class="fr"><label>Fecha</label><input type="date" id="w-f"></div></div><div class="fr"><label>Win / Resultado</label><textarea id="w-t" rows="3" style="resize:none"></textarea></div><div class="fg"><div class="fr"><label>Grandeza</label><select id="w-g"><option>Grande</option><option>Media</option><option>Pequeña</option></select></div><div class="fr"><label>¿Usada en historias?</label><select id="w-u"><option value="No">No</option><option value="Si">Sí</option></select></div></div><div class="fr"><label>Imagen de la win (opcional)</label><input type="file" id="w-img" accept="image/png,image/jpeg,image/webp,image/gif" onchange="crmWinPreview()"><div id="w-img-prev"></div></div><button class="bp" onclick="saveWin()">Guardar</button></div></div></div>
 
 <!-- REEL -->
 <div class="ov" id="m-reel"><div class="modal"><div class="mh"><h3 id="m-reel-t">Nuevo Reel</h3><button class="mc" onclick="closeM('m-reel')">✕</button></div><div class="mb"><input type="hidden" id="reel-idx">
@@ -3971,6 +3971,128 @@ saveIngreso=async function(){
 };
 document.addEventListener('input',e=>{if(e.target&&['in-n','in-f'].includes(e.target.id))crmIngAtribAuto();});
 document.addEventListener('change',e=>{if(e.target&&['in-setter','in-closer'].includes(e.target.id))crmIngAtribAuto();});
+
+</script>
+<style>
+/* Wins con imagen */
+.crm-wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.crm-win{display:flex;flex-direction:column}
+.crm-win-img{display:block;width:100%;aspect-ratio:4/5;border-radius:8px;background-size:cover;background-position:center;background-color:var(--d3);margin-bottom:9px;border:1px solid var(--br)}
+.crm-win-img:hover{border-color:var(--gold)}
+.crm-win-prev{max-width:100%;max-height:180px;border-radius:8px;display:block;margin:6px 0}
+.crm-btn-xs{padding:4px 9px;font-size:10px;display:inline-flex;align-items:center;gap:4px}
+</style>
+<script>
+
+// ═══════════════════════════════════════════════════════════════════════
+//  Wins con imagen + histórico mensual de comisiones
+// ═══════════════════════════════════════════════════════════════════════
+async function crmPrepararImagen(file){
+  // Achica fotos muy pesadas (deja buena calidad para historias); GIF va tal cual.
+  if(!file||file.type==='image/gif'||file.size<2.5e6)return file;
+  try{
+    const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file);});
+    const max=2160,k=Math.min(1,max/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));
+    return blob?new File([blob],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file;
+  }catch(e){return file;}
+}
+async function crmSubirImagenWin(file){
+  if(!file)return null;
+  if(!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)){showToast('Usa una imagen JPG, PNG, WEBP o GIF');throw new Error('tipo');}
+  const f=await crmPrepararImagen(file);
+  if(f.size>10e6){showToast('La imagen pesa más de 10 MB');throw new Error('peso');}
+  const ext=(f.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+  const path=`${portalClientId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const{error}=await sb.storage.from('wins').upload(path,f,{contentType:f.type,upsert:false});
+  if(error){showToast('No se pudo subir la imagen: '+error.message);throw error;}
+  return sb.storage.from('wins').getPublicUrl(path).data.publicUrl;
+}
+function crmWinPreview(){
+  const inp=document.getElementById('w-img'),pv=document.getElementById('w-img-prev');if(!inp||!pv)return;
+  const f=inp.files&&inp.files[0];
+  pv.innerHTML=f?`<img src="${URL.createObjectURL(f)}" class="crm-win-prev"><a class="crm-lnk" onclick="document.getElementById('w-img').value='';crmWinPreview()">quitar</a>`:'';
+}
+saveWin=async function(btn){
+  const g=id=>document.getElementById(id);const b=btn||document.querySelector('#m-win .bp');
+  const o={user_id:portalClientId,...negF(),cliente:g('w-cl').value,fecha:g('w-f').value||null,win:g('w-t').value,grandeza:g('w-g').value,usada_historias:g('w-u').value};
+  const file=g('w-img')?.files?.[0];
+  if(b){b.disabled=true;b.textContent=file?'Subiendo imagen…':'Guardando…';}
+  try{
+    if(file)o.imagen_url=await crmSubirImagenWin(file);
+    let msg='Win guardada';
+    let r=await sb.from('wins').insert(o);
+    if(r.error&&o.imagen_url){delete o.imagen_url;r=await sb.from('wins').insert(o);msg='Win guardada, pero sin imagen (falta la migración)';}
+    if(r.error){showToast('Error: '+r.error.message);return;}
+    closeM('m-win');['w-cl','w-f','w-t'].forEach(id=>{const e=g(id);if(e)e.value='';});if(g('w-img')){g('w-img').value='';crmWinPreview();}
+    await loadKPIData();renderWins();showToast(msg);
+  }catch(e){}finally{if(b){b.disabled=false;b.textContent='Guardar';}}
+};
+renderWins=function(){
+  const el=document.getElementById('wins-list');if(!el)return;
+  const cnt=document.getElementById('wins-total-cnt');if(cnt)cnt.textContent=KPI.wins.length;
+  const q=(document.getElementById('wins-search')?.value||'').toLowerCase();
+  const usada=document.getElementById('wins-filter-usada')?.value||'';
+  const ws=KPI.wins.filter(w=>(!q||(w.win||'').toLowerCase().includes(q)||(w.cliente||'').toLowerCase().includes(q))&&(!usada||w.usada_historias===usada))
+    .sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
+  if(!ws.length){el.innerHTML=emptyEl(KPI.wins.length?'Ninguna win coincide con la búsqueda':'Sin wins');return;}
+  el.innerHTML=`<div class="crm-wins">${ws.map(w=>`<div class="wc crm-win">
+    ${w.imagen_url?`<a href="${esc(w.imagen_url)}" target="_blank" rel="noopener" class="crm-win-img" style="background-image:url('${esc(w.imagen_url)}')" title="Ver en grande"></a>`:''}
+    <div style="display:flex;gap:5px;margin-bottom:5px;flex-wrap:wrap"><span class="st sy">${esc(w.grandeza||'')}</span>${w.usada_historias==='Si'?'<span class="st sg">En historias</span>':''}</div>
+    <div style="font-size:12px;color:var(--tx);margin:4px 0;white-space:pre-wrap">${esc(w.win||'')}</div>
+    <div style="font-size:9px;color:var(--t3)">${esc(w.cliente||'')} · ${fD(w.fecha)}</div>
+    <div class="crm-row" style="margin-top:8px">
+      <label class="crm-btn2 crm-btn-xs">${w.imagen_url?'🔁 Cambiar imagen':'📷 Agregar imagen'}<input type="file" accept="image/*" style="display:none" onchange="crmWinImagen('${w.id}',this)"></label>
+      ${w.imagen_url?`<button class="crm-btn2 crm-btn-xs" onclick="crmWinDescargar('${w.id}')">⬇ Descargar</button>`:''}
+      <button class="crm-btn2 crm-btn-xs" onclick="crmWinUsada('${w.id}')">${w.usada_historias==='Si'?'↩ No usada':'✓ Usada en contenido'}</button>
+    </div></div>`).join('')}</div>`;
+};
+filterWinsTable=function(){renderWins();};
+async function crmWinUsada(id){
+  const w=KPI.wins.find(x=>String(x.id)===String(id));if(!w)return;
+  const v=w.usada_historias==='Si'?'No':'Si';
+  const{error}=await sb.from('wins').update({usada_historias:v}).eq('id',id);
+  if(error){showToast('Error: '+error.message);return;}
+  w.usada_historias=v;renderWins();showToast(v==='Si'?'Marcada como usada':'Marcada como no usada');
+}
+async function crmWinImagen(id,inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const lbl=inp.parentElement;const txt=lbl.firstChild;if(txt)txt.textContent='Subiendo…';
+  try{
+    const url=await crmSubirImagenWin(f);
+    const{error}=await sb.from('wins').update({imagen_url:url}).eq('id',id);
+    if(error){showToast('Error: '+error.message);return;}
+    const w=KPI.wins.find(x=>String(x.id)===String(id));if(w)w.imagen_url=url;
+    renderWins();showToast('Imagen guardada');
+  }catch(e){renderWins();}
+}
+async function crmWinDescargar(id){
+  const w=KPI.wins.find(x=>String(x.id)===String(id));if(!w?.imagen_url)return;
+  try{
+    const blob=await (await fetch(w.imagen_url)).blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    const ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+    a.download=`win-${crmK(w.cliente||'cliente').replace(/[^a-z0-9]+/g,'-')}-${w.fecha||''}.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }catch(e){window.open(w.imagen_url,'_blank');}
+}
+
+// ─── histórico de comisiones por mes ─────────────────────────────────
+const _crmRenderComBase=crmRenderComisiones;
+crmRenderComisiones=function(){
+  _crmRenderComBase();
+  const el=document.getElementById('crm-comisiones');if(!el||!CRM.equipoOk)return;
+  const act=CRM.equipo.filter(m=>m.activo!==false);if(!act.length)return;
+  const meses=[];const b=new Date();b.setDate(1);for(let i=0;i<6;i++)meses.push(crmMesKey(new Date(b.getFullYear(),b.getMonth()-i,1)));
+  const rows=meses.map(k=>({k,R:crmCalcComisiones(k)}));
+  const div=document.createElement('div');
+  div.innerHTML=`<div class="crm-sub" style="margin:22px 0 8px">Histórico — últimos 6 meses (toca un mes para ver su detalle)</div>
+  <div class="tw" style="overflow-x:auto"><table class="t"><thead><tr><th>Mes</th><th>Cash cobrado</th>${act.map(m=>`<th>${esc(m.nombre)}</th>`).join('')}<th>Total comisiones</th></tr></thead><tbody>
+  ${rows.map(({k,R})=>`<tr style="cursor:pointer${k===crmComMes?';background:rgba(201,168,76,.08)':''}" onclick="crmComMes='${k}';crmRenderComisiones();document.getElementById('crm-comisiones').scrollIntoView({behavior:'smooth'})"><td><b>${crmMesLbl(k)}</b></td><td>${fM(crmR(R.total))}</td>${act.map(m=>{const x=R.miembros.find(y=>y.m.id===m.id);return`<td>${x&&x.total?fM(crmR(x.total)):'—'}${x?.pagado?' <span title="Pagado">✓</span>':''}</td>`;}).join('')}<td><b>${fM(crmR(R.totalCom))}</b></td></tr>`).join('')}
+  </tbody></table></div>`;
+  el.appendChild(div);
+};
 
 </script>
 </body>
