@@ -857,8 +857,8 @@ table.t tr:hover td{background:var(--d2)}
         <!-- TABLA DE DOLORES -->
         <div class="kpi-section active" id="msec-tabla">
           <div style="margin-bottom:20px">
-            <div class="dst" style="font-size:15px">📋 Tabla de Dolores Generales del Cliente Ideal</div>
-            <div style="font-size:11px;color:var(--t3);margin-bottom:16px;line-height:1.6">Completa esta tabla con los dolores y deseos de tu cliente ideal. Esta información generará automáticamente tus ideas de contenido.</div>
+            <div class="dst" style="font-size:15px">📋 Dolores de tu cliente ideal</div>
+            <div style="font-size:11px;color:var(--t3);margin-bottom:16px;line-height:1.6">Empieza por lo esencial: qué es cada dolor y sus 3 subdolores. Con eso ya salen tus ideas de contenido. Lo demás es opcional.</div>
           </div>
           <div id="malla-tabla-container"></div>
           <div style="margin-top:24px">
@@ -4533,6 +4533,126 @@ function alecorSetTheme(t){
   const base=showScreen;showScreen=function(id){base(id);vis();};vis();
 })();
 
+</script>
+<style>
+.m25{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;align-items:start}
+.m25-lista{background:var(--sb);border:1px solid var(--br);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px;position:sticky;top:12px}
+.m25-cab{font-size:12px;color:var(--t3);padding:6px 12px 4px}
+.m25-it{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:0;background:none;color:var(--tx);font:500 14px var(--font);cursor:pointer;text-align:left;min-height:44px}
+.m25-it:hover{background:var(--d3)}
+.m25-it.on{background:rgba(var(--acc-rgb),.1);font-weight:700}
+.m25-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.m25-nm{flex:1}
+.m25-st{font-size:12px;color:var(--t3)}
+.m25-ok{font-size:12px;color:#10b981;font-weight:700}
+.m25-pie{font-size:12px;color:var(--t3);line-height:1.45;padding:10px 12px 6px}
+.m25-pie a{color:var(--gold);font-weight:600;text-decoration:none}
+.m25-panel{background:var(--sb);border:1px solid var(--br);border-radius:18px;padding:20px;flex-direction:column;gap:12px}
+.m25-ph{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.m25-tag{color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px}
+.m25-cnt{font-size:12px;color:var(--gold);background:rgba(var(--acc-rgb),.1);padding:4px 10px;border-radius:999px;font-weight:600}
+.m25-cnt.ok{color:#10b981;background:rgba(16,185,129,.12)}
+.m25-lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--tx)}
+.m25 textarea,.m25 input,.m25 select{width:100%;box-sizing:border-box;background:var(--d3);border:1px solid var(--br);border-radius:12px;padding:10px 12px;color:var(--tx);font:400 15px/1.4 var(--font);outline:none;resize:vertical}
+.m25 textarea:focus,.m25 input:focus,.m25 select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.15)}
+.m25-sub{display:flex;flex-direction:column;gap:6px}
+.m25 details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--gold);padding:4px 2px;list-style:none}
+.m25 details summary::-webkit-details-marker{display:none}
+.m25-det summary{font-size:12px;color:var(--t3)}
+.m25-det[open] summary{color:var(--gold)}
+.m25-grid,.m25-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 0}
+.m25-grid label,.m25-extra label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--t3)}
+.m25-grid select,.m25-grid input{font-size:14px;padding:8px 10px}
+.m25-banco{background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.3);color:var(--gold);padding:8px 12px;border-radius:999px;font:600 12px var(--font);cursor:pointer}
+.m25-prof{border:1px dashed var(--br2,var(--br));border-radius:14px;padding:8px 12px}
+.m25-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.m25-btn{border:0;border-radius:999px;padding:11px 20px;font:600 14px var(--font);background:linear-gradient(90deg,var(--gd,#0b2a6b),var(--gold));color:var(--on-acc,#fff);cursor:pointer;min-height:44px}
+.m25-btn.gh{background:var(--sb);color:var(--tx);border:1px solid var(--br)}
+.m25-fin{font-size:13px;color:var(--t3)}
+@media(max-width:760px){.m25{grid-template-columns:minmax(0,1fr)}.m25-lista{position:static}.m25-grid,.m25-extra{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+
+// ═══════════════════════════════════════════════════════════════════════
+//  Malla de contenido: vista simple (lo esencial + dos columnas)
+//  Mismos campos e ids de siempre: solo cambia cómo se ven. No borra nada.
+// ═══════════════════════════════════════════════════════════════════════
+let mallaDolorSel=null;
+const M25_EXTRA=[['solucion_comun','Solución común','Ej: lo que normalmente intenta y no le funciona'],['nuestra_solucion','Nuestra solución','Ej: cómo lo resuelves tú'],['por_que_mejor','¿Por qué la nuestra es mejor?','Ej: qué la hace distinta'],['nombre_marketinero','Nombre marketinero','Ej: el Método Agenda Llena']];
+function m25Esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function m25Val(id){const el=document.getElementById(id);return el?(el.value||'').trim():'';}
+function m25Avance(colId){
+  let k=m25Val(`md-${colId}-cual`)?1:0;
+  [1,2,3].forEach(n=>{if(m25Val(`sd-${colId}-${n}-text`))k++;});
+  return k;
+}
+function m25Lista(){
+  const box=document.getElementById('m25-lista');if(!box)return;
+  let listos=0;
+  const items=DOLORES_COLS.map(c=>{
+    const k=m25Avance(c.id);if(k===4)listos++;
+    const st=k===4?'<span class="m25-ok">Listo</span>':`<span class="m25-st">${k} de 4</span>`;
+    return `<button type="button" class="m25-it${c.id===mallaDolorSel?' on':''}" onclick="m25Ir('${c.id}')"><span class="m25-dot" style="background:${c.color}"></span><span class="m25-nm">${c.label}</span>${st}</button>`;
+  }).join('');
+  const pie=listos?`<div class="m25-pie">Ya tienes ideas de contenido con ${listos} ${listos===1?'dolor listo':'dolores listos'}. <a href="#" onclick="event.preventDefault();showMallaSec('ideas',[...document.querySelectorAll('#malla-sidebar .ksi-item')].find(x=>/Ideas/.test(x.textContent)))">Ver ideas →</a></div>`:'<div class="m25-pie">Completa un dolor (qué es y sus 3 subdolores) y ya tendrás ideas de contenido.</div>';
+  box.innerHTML=`<div class="m25-cab">Lo esencial: ${listos} de ${DOLORES_COLS.length} dolores</div>${items}${pie}`;
+  DOLORES_COLS.forEach(c=>{const b=document.getElementById(`m25-cnt-${c.id}`);if(b){const k=m25Avance(c.id);b.textContent=k===4?'✓ Listo':`${k} de 4`;b.classList.toggle('ok',k===4);}});
+}
+function m25Ir(colId){
+  mallaDolorSel=colId;
+  document.querySelectorAll('.m25-panel').forEach(p=>{p.style.display=p.dataset.col===colId?'flex':'none';});
+  m25Lista();
+  const panel=document.querySelector(`.m25-panel[data-col="${colId}"]`);
+  if(panel&&window.innerWidth<760)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+renderMallaTabla=function(){
+  const cols=DOLORES_COLS;
+  if(!mallaDolorSel||!cols.some(c=>c.id===mallaDolorSel)){
+    const pend=cols.find(c=>{const d=mallaData[c.id]||{};const s=d.subdolores||{};return !((d.cual||'').trim()&&[1,2,3].every(n=>(s[n]?.text||'').trim()));});
+    mallaDolorSel=(pend||cols[0]).id;
+  }
+  const paneles=cols.map((col,ci)=>{
+    const d=mallaData[col.id]||{};
+    const sig=cols[ci+1],ant=cols[ci-1];
+    const conExtra=M25_EXTRA.filter(([k])=>(d[k]||'').trim()).length;
+    const subs=[1,2,3].map(n=>{
+      const sd=d.subdolores?.[n]||{};
+      const conIdeas=!!((sd.youtube||'').trim()||(sd.lead_magnet||'').trim());
+      return `<div class="m25-sub">
+        <textarea id="sd-${col.id}-${n}-text" rows="2" placeholder="Subdolor ${n}: ej. le escriben pero no sabe qué responder">${m25Esc(sd.text)}</textarea>
+        <details class="m25-det"><summary>Formato e ideas (opcional)${conIdeas?' · con ideas':''}</summary>
+          <div class="m25-grid">
+            <label>Formato de reel<select id="sd-${col.id}-${n}-fmt">${FMT_OPTS}</select></label>
+            <label>Estructura de guion<select id="sd-${col.id}-${n}-est">${EST_OPTS}</select></label>
+            <label>Secuencia de historia<select id="sd-${col.id}-${n}-hist">${HIST_OPTS}</select></label>
+            <label>Idea de video YouTube<input id="sd-${col.id}-${n}-yt" value="${m25Esc(sd.youtube)}" placeholder="¿Qué video de YouTube harías?"></label>
+            <label>Idea de lead magnet<input id="sd-${col.id}-${n}-lm" value="${m25Esc(sd.lead_magnet)}" placeholder="¿Qué lead magnet harías?"></label>
+          </div>
+          <button type="button" class="m25-banco" onclick="addMallaToBanco('${col.id}',${n})">+ Agregar al Banco de Ideas</button>
+        </details>
+      </div>`;
+    }).join('');
+    const extra=M25_EXTRA.map(([k,l,ph])=>`<label>${l}<textarea id="md-${col.id}-${k}" rows="2" placeholder="${ph}">${m25Esc(d[k])}</textarea></label>`).join('');
+    return `<div class="m25-panel" data-col="${col.id}" style="display:${col.id===mallaDolorSel?'flex':'none'}">
+      <div class="m25-ph"><span class="m25-tag" style="background:${col.color}">${col.label}</span><span class="m25-cnt" id="m25-cnt-${col.id}"></span></div>
+      <label class="m25-lb">¿Cuál es?<textarea id="md-${col.id}-cual" rows="2" placeholder="Ej: no sabe convertir seguidores en clientes">${m25Esc(d.cual)}</textarea></label>
+      <div class="m25-lb">Sus 3 subdolores</div>
+      ${subs}
+      <details class="m25-prof"><summary>+ Profundizar (opcional)${conExtra?` · ${conExtra} de 4 con texto`:''}</summary><div class="m25-extra">${extra}</div></details>
+      <div class="m25-nav">${ant?`<button type="button" class="m25-btn gh" onclick="m25Ir('${ant.id}')">← ${ant.label}</button>`:'<span></span>'}${sig?`<button type="button" class="m25-btn" onclick="m25Ir('${sig.id}')">Siguiente: ${sig.label}</button>`:'<span class="m25-fin">Último dolor 🎉</span>'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('malla-tabla-container').innerHTML=`<div class="m25"><div class="m25-lista" id="m25-lista"></div><div class="m25-der">${paneles}</div></div>`;
+  const sdc=document.getElementById('malla-subdolores-container');
+  if(sdc){sdc.innerHTML='';sdc.parentElement.style.display='none';}
+  cols.forEach(col=>[1,2,3].forEach(n=>{
+    const sd=mallaData[col.id]?.subdolores?.[n]||{};
+    const s=(k,v)=>{const el=document.getElementById(`sd-${col.id}-${n}-${k}`);if(el&&v)el.value=v;};
+    s('fmt',sd.formato_reel);s('est',sd.estructura);s('hist',sd.historia);
+  }));
+  m25Lista();
+};
+document.addEventListener('input',e=>{if(e.target?.closest?.('.m25'))m25Lista();});
 </script>
 </body>
 </html>
