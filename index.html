@@ -976,12 +976,13 @@ table.t tr:hover td{background:var(--d2)}
 <button class="bp" onclick="saveLead()">Guardar</button></div></div></div>
 
 <!-- AGENDA -->
-<div class="ov" id="m-agenda"><div class="modal"><div class="mh"><h3 id="m-ag-t">Nueva Agenda</h3><button class="mc" onclick="closeM('m-agenda')">✕</button></div><div class="mb"><input type="hidden" id="ag-idx">
+<div class="ov" id="m-agenda"><div class="modal"><div class="mh"><h3 id="m-ag-t">Nueva Agenda</h3><button class="mc" onclick="closeM('m-agenda')">✕</button></div><div class="mb"><input type="hidden" id="ag-idx"><input type="hidden" id="ag-lead-id">
   <div class="lead-swrap"><label>Buscar lead</label><input type="text" class="lsi" id="ag-search" placeholder="Escribe para buscar..." oninput="filterLS()" autocomplete="off"><div class="ldd" id="ag-dd"></div></div>
   <div class="fg"><div class="fr"><label>Nombre</label><input id="ag-n"></div><div class="fr"><label>Instagram</label><input id="ag-ig"></div></div>
   <div class="fg"><div class="fr"><label>Fecha llamada</label><input type="date" id="ag-f"></div><div class="fr"><label>Teléfono</label><input id="ag-tel"></div></div>
   <div class="fg"><div class="fr"><label>Hora</label><input type="time" id="ag-hora"></div><div class="fr"><label>Email</label><input id="ag-email" type="email"></div></div>
-  <div class="fg"><div class="fr"><label>Link de la reunión</label><input id="ag-link" placeholder="https://..."></div><div class="fr"><label>Responsable (closer)</label><input id="ag-resp" list="crm-resp-list"></div></div>
+  <div class="fg"><div class="fr"><label>Link de la reunión</label><input id="ag-link" placeholder="https://..."></div><div class="fr"><label>Setter (quién la agendó)</label><input id="ag-setter" list="crm-resp-list" placeholder="Vacío = orgánica (sin setter)" oninput="crmAgHint()"></div></div>
+  <div class="fg"><div class="fr"><label>Closer (quién toma la llamada)</label><input id="ag-resp" list="crm-resp-list"></div><div class="fr"><div class="crm-mini" id="ag-atrib-hint" style="padding-top:20px;line-height:1.5"></div></div></div>
   <div class="fg"><div class="fr"><label>Calificación</label><select id="ag-cal"><option>Alta</option><option>Media</option><option>Baja</option></select></div><div class="fr"><label>Resultado</label><select id="ag-res"><option>Pendiente</option><option>Cerrado</option><option>No Show</option><option>No Calificado</option><option>Seguimiento</option><option>Cancelada</option></select></div></div>
   <div class="fr"><label>Notas</label><textarea id="ag-not" rows="2" style="resize:none"></textarea></div>
   <button class="bp" onclick="saveAgenda()">Guardar</button>
@@ -4103,6 +4104,205 @@ crmRenderComisiones=function(){
   ${rows.map(({k,R})=>`<tr style="cursor:pointer${k===crmComMes?';background:rgba(201,168,76,.08)':''}" onclick="crmComMes='${k}';crmRenderComisiones();document.getElementById('crm-comisiones').scrollIntoView({behavior:'smooth'})"><td><b>${crmMesLbl(k)}</b></td><td>${fM(crmR(R.total))}</td>${act.map(m=>{const x=R.miembros.find(y=>y.m.id===m.id);return`<td>${x&&x.total?fM(crmR(x.total)):'—'}${x?.pagado?' <span title="Pagado">✓</span>':''}</td>`;}).join('')}<td><b>${fM(crmR(R.totalCom))}</b></td></tr>`).join('')}
   </tbody></table></div>`;
   el.appendChild(div);
+};
+
+</script>
+<script>
+
+// ═══════════════════════════════════════════════════════════════════════
+//  Setter y closer por agenda
+//  agendas.setter: nombre = quién la agendó · '-' = orgánica · null = vieja (se sugiere desde el lead)
+//  agendas.responsable = closer (quién toma la llamada)
+// ═══════════════════════════════════════════════════════════════════════
+const CRM_TOMADA=['Cerrado','Seguimiento','No Calificado'];   // resultados que prueban que la llamada se hizo
+let __crmLeadIdx={ref:null,id:new Map(),ig:new Map()};
+function crmAgLead(a){
+  if(!a)return null;
+  if(__crmLeadIdx.ref!==KPI.leads){__crmLeadIdx={ref:KPI.leads,id:new Map(),ig:new Map()};KPI.leads.forEach(l=>{__crmLeadIdx.id.set(String(l.id),l);const g=String(l.ig||'').replace(/^@/,'').toLowerCase();if(g&&!__crmLeadIdx.ig.has(g))__crmLeadIdx.ig.set(g,l);});}
+  if(a.lead_id&&__crmLeadIdx.id.has(String(a.lead_id)))return __crmLeadIdx.id.get(String(a.lead_id));
+  const g=String(a.ig||'').replace(/^@/,'').toLowerCase();if(g&&__crmLeadIdx.ig.has(g))return __crmLeadIdx.ig.get(g);
+  return KPI.leads.find(l=>crmMismoNombre(l.nombre,a.nombre))||null;
+}
+function crmCloserUnico(){const cl=(CRM.equipo||[]).filter(m=>m.activo!==false&&crmPct(m.pct_closer)>0);return cl.length===1?cl[0].nombre:'';}
+function crmAgSetter(a){
+  if(a.setter==='-')return{n:'',src:'organica'};
+  if(a.setter)return{n:a.setter,src:'agenda'};
+  const l=crmAgLead(a);if(l&&l.responsable)return{n:l.responsable,src:'sugerido'};
+  return{n:'',src:'none'};
+}
+function crmAgCloser(a){
+  if(a.responsable)return{n:a.responsable,src:'agenda'};
+  const u=crmCloserUnico();return u?{n:u,src:'sugerido'}:{n:'',src:'none'};
+}
+const crmMesDe=f=>String(f||'').slice(0,7);
+
+// ─── formulario de agenda ────────────────────────────────────────────
+function crmAgHint(){
+  const h=document.getElementById('ag-atrib-hint');if(!h)return;
+  const s=(document.getElementById('ag-setter').value||'').trim();
+  const lid=document.getElementById('ag-lead-id').value;
+  const l=lid?KPI.leads.find(x=>String(x.id)===String(lid)):null;
+  h.innerHTML=s?`Cuenta como agenda de <b>${esc(s)}</b>.`:`Sin setter: cuenta como <b>orgánica</b> (nadie cobra setter).`;
+  if(l&&!l.responsable&&!s)h.innerHTML+=' El lead no tiene responsable.';
+}
+const _crmOpenAgBase=openAgModal;
+openAgModal=function(){
+  _crmOpenAgBase();
+  document.getElementById('ag-setter').value='';document.getElementById('ag-lead-id').value='';
+  document.getElementById('ag-resp').value=crmCloserUnico();crmAgHint();
+};
+const _crmFillAgBase=fillAgendaEdit;
+fillAgendaEdit=function(r){
+  _crmFillAgBase(r);
+  const st=crmAgSetter(r);
+  document.getElementById('ag-setter').value=st.n||'';
+  document.getElementById('ag-lead-id').value=r.lead_id||'';
+  if(!r.responsable)document.getElementById('ag-resp').value=crmCloserUnico();
+  crmAgHint();
+  if(st.src==='sugerido')document.getElementById('ag-atrib-hint').innerHTML+=' <i>(sugerido desde el responsable del lead; al guardar queda fijo)</i>';
+};
+const _crmSelLeadBase=selLead;
+selLead=function(i){
+  _crmSelLeadBase(i);const l=KPI.leads[i];if(!l)return;
+  document.getElementById('ag-lead-id').value=l.id||'';
+  document.getElementById('ag-setter').value=l.responsable||'';
+  if(!document.getElementById('ag-tel').value&&l.telefono)document.getElementById('ag-tel').value=l.telefono;
+  if(!document.getElementById('ag-email').value&&l.email)document.getElementById('ag-email').value=l.email;
+  crmAgHint();
+};
+saveAgenda=async function(){
+  const id=document.getElementById('ag-idx').value;
+  const g=x=>document.getElementById(x)?.value??'';
+  const o={user_id:portalClientId,...negF(),nombre:g('ag-n'),ig:g('ag-ig'),fecha:g('ag-f')||null,telefono:g('ag-tel'),calificacion:g('ag-cal'),resultado:g('ag-res'),notas:g('ag-not')};
+  const extra={hora:g('ag-hora')||null,email:g('ag-email').trim().toLowerCase()||null,link_reunion:g('ag-link').trim()||null,responsable:g('ag-resp').trim()||null,setter:g('ag-setter').trim()||'-'};
+  if(g('ag-lead-id'))extra.lead_id=g('ag-lead-id');
+  if(!id)extra.source='manual';
+  const run=row=>id?sb.from('agendas').update(row).eq('id',id):sb.from('agendas').insert(row);
+  let res=await run({...o,...extra});
+  if(res.error&&/setter/i.test(res.error.message||'')){const e2={...extra};delete e2.setter;res=await run({...o,...e2});}
+  if(res.error&&/column|schema cache/i.test(res.error.message||''))res=await run(o);
+  if(res.error){showToast('Error: '+res.error.message);return;}
+  closeM('m-agenda');await loadKPIData();filterAgendasTable();crmRefreshActive();showToast(id?'Agenda actualizada':'Agenda guardada');
+};
+
+// ─── tabla de agendas: columnas Setter / Closer + filtro por persona ─
+function crmAgPersonas(){
+  const set=new Map();const add=n=>{const k=crmK(n);if(k&&!set.has(k))set.set(k,n);};
+  (CRM.equipo||[]).filter(m=>m.activo!==false).forEach(m=>add(m.nombre));
+  KPI.agendas.forEach(a=>{add(crmAgSetter(a).n);add(a.responsable);});
+  return[...set.values()];
+}
+function crmAgFiltroUI(){
+  const res=document.getElementById('agendas-filter-resultado');if(!res)return;
+  let sel=document.getElementById('agendas-filter-persona');
+  const cur=sel?sel.value:(window.__crmAgPersona||'');
+  if(!sel){sel=document.createElement('select');sel.id='agendas-filter-persona';sel.style.cssText=res.style.cssText;sel.onchange=()=>{window.__crmAgPersona=sel.value;filterAgendasTable();};res.after(sel);}
+  sel.innerHTML=`<option value="">Todo el equipo</option><option value="__org">Orgánicas (sin setter)</option>${crmAgPersonas().map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;
+  sel.value=[...sel.options].some(o=>o.value===cur)?cur:'';
+}
+const crmPersonaCell=(x,tipo)=>x.src==='organica'?'<span class="crm-mini">Orgánica</span>'
+  :x.n?`${esc(x.n)}${x.src==='sugerido'?` <span class="crm-auto" title="${tipo==='s'?'Sugerido desde el responsable del lead. Edita la agenda para dejarlo fijo.':'Es el único closer del equipo.'}">sug.</span>`:''}`
+  :'<span class="crm-mini">—</span>';
+filterAgendasTable=function(){
+  crmAgFiltroUI();
+  const q=(document.getElementById('agendas-search')?.value||'').toLowerCase();
+  const res=document.getElementById('agendas-filter-resultado')?.value||'';
+  const per=document.getElementById('agendas-filter-persona')?.value||'';
+  const rows=KPI.agendas.map(a=>({a,s:crmAgSetter(a),c:crmAgCloser(a)}));
+  const filtered=rows.filter(({a,s,c})=>{
+    if(q&&![a.nombre,a.ig,a.email,a.responsable,s.n].join(' ').toLowerCase().includes(q))return false;
+    if(res&&a.resultado!==res)return false;
+    if(per==='__org'&&s.src!=='organica'&&!(s.src==='none'))return false;
+    if(per&&per!=='__org'&&crmK(s.n)!==crmK(per)&&crmK(c.n)!==crmK(per))return false;
+    return true;
+  }).sort((x,y)=>{const a=x.a,b=y.a;if(!a.fecha&&!b.fecha)return 0;if(!a.fecha)return 1;if(!b.fecha)return -1;return(b.fecha+(b.hora||'')).localeCompare(a.fecha+(a.hora||''));});
+  const el=document.getElementById('tbl-agendas');if(!el)return;
+  if(!filtered.length){el.innerHTML=emptyEl(KPI.agendas.length?'Sin resultados':'Sin agendas aún');return;}
+  const evB=e=>e==='cancelada'?'<span class="st sr">Cancelada</span>':e==='reprogramada'?'<span class="st sb2">Reprogramada</span>':'';
+  const resCls=r=>r==='Cerrado'?'sg':r==='No Show'||r==='Cancelada'?'sr':r==='Pendiente'?'sy':'sm';
+  el.innerHTML=`<table class="t"><thead><tr><th>Nombre</th><th>Fecha</th><th>Setter (agendó)</th><th>Closer (llamada)</th><th>Cal.</th><th>Resultado</th><th>Reunión</th><th>Notas</th><th></th></tr></thead><tbody>${filtered.map(({a:row,s,c})=>`<tr ondblclick="openEdit('agendas','${row.id}')" style="cursor:pointer"><td>${esc(row.nombre||'—')} ${crmSourceBadge(row.source)}</td><td>${fD(row.fecha)}${row.hora?` <span class="crm-mini">${esc(row.hora)}</span>`:''} ${evB(row.estado_evento)}</td><td>${crmPersonaCell(s,'s')}</td><td>${crmPersonaCell(c,'c')}${c.n&&CRM_TOMADA.includes(row.resultado)?' <span title="Llamada tomada">✓</span>':''}</td><td><span class="st ${row.calificacion==='Alta'?'sg':row.calificacion==='Media'?'sy':'sm'}">${esc(row.calificacion||'-')}</span></td><td><span class="st ${resCls(row.resultado)}">${esc(row.resultado||'-')}</span></td><td>${row.link_reunion&&/^https?:/i.test(row.link_reunion)?`<a class="crm-lnk" href="${esc(row.link_reunion)}" target="_blank" onclick="event.stopPropagation()">🎥 Unirse</a>`:'—'}</td><td style="white-space:normal;max-width:240px">${esc(row.notas||'—')}</td><td>${editPencilBtn('agendas',row.id)}</td></tr>`).join('')}</tbody></table>`;
+};
+function crmVerAgendasDe(nombre){window.__crmAgPersona=nombre;crmGoSec('agendas-m');const s=document.getElementById('agendas-filter-persona');if(s){s.value=nombre;filterAgendasTable();}}
+
+// ─── atribución de ventas: primero la agenda ─────────────────────────
+function crmAgendaDeVenta(nombre,fecha){
+  const ags=KPI.agendas.filter(a=>crmMismoNombre(a.nombre,nombre));
+  if(!ags.length)return null;
+  const f=String(fecha||'9999');
+  const antes=ags.filter(a=>String(a.fecha||'')<=f);
+  const pool=(antes.length?antes:ags).sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
+  return pool.find(a=>a.resultado==='Cerrado')||pool[0];
+}
+crmAtrib=function(i){
+  let s=i.setter||'',c=i.closer||'',ss=s?'manual':'',cs=c?'manual':'';
+  const orig=crmVentaOriginal(i);
+  if(orig){
+    if(!s&&orig.setter){s=orig.setter;ss='venta';}
+    if(!c&&orig.closer){c=orig.closer;cs='venta';}
+  }
+  const base=orig||i;const nombre=base.nombre;
+  let organica=false;
+  const ag=(!s||!c)?crmAgendaDeVenta(nombre,base.fecha):null;
+  if(ag){
+    const st=crmAgSetter(ag);
+    if(!s){if(st.src==='agenda'){s=st.n;ss='agenda';}else if(st.src==='organica'){organica=true;ss='organica';}}
+    if(!c&&ag.responsable){c=ag.responsable;cs='agenda';}
+  }
+  if((!s&&!organica)||!c){
+    const lead=KPI.leads.find(l=>l.responsable&&crmMismoNombre(l.nombre,nombre));
+    if(lead){const m=crmMiembro(lead.responsable);
+      if(!s&&!organica&&(!m||crmPct(m.pct_setter)>0||!crmPct(m.pct_closer))){s=lead.responsable;ss='lead';}
+      else if(!c&&m&&crmPct(m.pct_closer)>0&&crmK(lead.responsable)!==crmK(s)){c=lead.responsable;cs='lead';}}
+  }
+  if(!c){const u=crmCloserUnico();if(u){c=u;cs='unico';}}
+  if(s==='-'){s='';ss='manual';}if(c==='-'){c='';cs='manual';}
+  return{setter:s,closer:c,ss,cs};
+};
+
+// ─── comisiones: actividad del mes por persona ───────────────────────
+function crmActividadMes(mes){
+  const ags=KPI.agendas.filter(a=>crmMesDe(a.fecha)===mes&&a.resultado!=='Cancelada'&&a.estado_evento!=='cancelada');
+  const hoy=new Date().toISOString().slice(0,10);
+  const per=new Map();
+  const get=n=>{const k=crmK(n);if(!per.has(k))per.set(k,{n,ag:0,pres:0,cerr:0,tom:0,cie:0,ns:0,pend:0});return per.get(k);};
+  (CRM.equipo||[]).filter(m=>m.activo!==false&&(crmPct(m.pct_setter)||crmPct(m.pct_closer))).forEach(m=>get(m.nombre));
+  let organicas=0,sinSetterDef=0;
+  ags.forEach(a=>{
+    const s=crmAgSetter(a),c=crmAgCloser(a);
+    if(s.src==='organica')organicas++;else if(s.n){const p=get(s.n);p.ag++;if(CRM_TOMADA.includes(a.resultado))p.pres++;if(a.resultado==='Cerrado')p.cerr++;}else sinSetterDef++;
+    if(c.n){const p=get(c.n);
+      if(CRM_TOMADA.includes(a.resultado)){p.tom++;if(a.resultado==='Cerrado')p.cie++;}
+      else if(a.resultado==='No Show')p.ns++;
+      else if((!a.resultado||a.resultado==='Pendiente')&&String(a.fecha||'')<hoy)p.pend++;}
+  });
+  return{personas:[...per.values()],organicas,sinSetterDef,total:ags.length};
+}
+function crmActividadHTML(mes,R){
+  const A=crmActividadMes(mes);if(!A.total&&!A.personas.length)return'';
+  const cash=n=>{const x=R.miembros.find(y=>crmK(y.m.nombre)===crmK(n));return x?{s:x.bs,c:x.bc}:{s:0,c:0};};
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  const pend=A.personas.reduce((t,p)=>t+p.pend,0);
+  const rows=A.personas.filter(p=>p.ag||p.tom||p.ns||p.pend||crmMiembro(p.n)).map(p=>{const k=cash(p.n);return`<tr style="cursor:pointer" title="Ver sus agendas" onclick="crmVerAgendasDe('${esc(p.n).replace(/'/g,"\\'")}')">
+    <td><b>${esc(p.n)}</b></td>
+    <td>${p.ag||'—'}</td><td>${p.ag?`${p.pres} <span class="crm-mini">(${pct(p.pres,p.ag)})</span>`:'—'}</td><td>${p.ag?p.cerr:'—'}</td><td>${k.s?fM(crmR(k.s)):'—'}</td>
+    <td>${p.tom||p.ns||p.pend?p.tom:'—'}</td><td>${p.tom?`${p.cie} <span class="crm-mini">(${pct(p.cie,p.tom)})</span>`:'—'}</td><td>${p.ns||'—'}</td><td>${k.c?fM(crmR(k.c)):'—'}</td></tr>`;}).join('');
+  return`<div class="crm-sub" style="margin:22px 0 8px">Actividad de ${crmMesLbl(mes)} — de dónde sale cada comisión (toca una persona para ver sus agendas)</div>
+  ${pend?`<div class="crm-banner warn">${pend} llamada${pend>1?'s':''} de este mes ya pasaron y siguen en <b>Pendiente</b>. Pon el resultado en Agendas para que cuenten como llamada tomada.</div>`:''}
+  <div class="tw" style="overflow-x:auto"><table class="t"><thead>
+    <tr><th></th><th colspan="4" style="text-align:center;border-bottom:1px solid var(--br)">Como setter (agendas que trajo)</th><th colspan="4" style="text-align:center;border-bottom:1px solid var(--br)">Como closer (llamadas que tomó)</th></tr>
+    <tr><th>Persona</th><th>Agendas</th><th>Se presentaron</th><th>Cerradas</th><th>Cash cobrado</th><th>Llamadas tomadas</th><th>Cierres</th><th>No show</th><th>Cash cobrado</th></tr></thead>
+    <tbody>${rows}<tr><td class="crm-mini">Orgánicas (sin setter)</td><td>${A.organicas||'—'}</td><td colspan="7" class="crm-mini">Agendaron solas: no pagan comisión de setter.${A.sinSetterDef?` · ${A.sinSetterDef} agenda${A.sinSetterDef>1?'s':''} vieja${A.sinSetterDef>1?'s':''} sin setter definido.`:''}</td></tr></tbody></table></div>
+  <div class="crm-mini" style="margin-top:6px">Agendas y llamadas se cuentan por la fecha de la llamada. "Llamada tomada" = resultado Cerrado, Seguimiento o No Calificado. El cash es lo cobrado este mes de sus ventas (incluye cuotas).</div>`;
+}
+const _crmRenderComHist=crmRenderComisiones;
+crmRenderComisiones=function(){
+  _crmRenderComHist();
+  const el=document.getElementById('crm-comisiones');if(!el||!CRM.equipoOk)return;
+  if(!CRM.equipo.filter(m=>m.activo!==false).length)return;
+  const html=crmActividadHTML(crmComMes,crmCalcComisiones(crmComMes));if(!html)return;
+  const div=document.createElement('div');div.innerHTML=html;
+  const team=el.querySelector('.crm-team');
+  if(team)team.after(div);else el.appendChild(div);
 };
 
 </script>
