@@ -718,7 +718,7 @@ table.t tr:hover td{background:var(--d2)}
 
       <!-- MODULE SECTIONS (leads, agendas, etc.) -->
       <div class="kpi-section" id="ksec-leads-m"><div class="tw">
-        <div class="th2"><h3>Leads <span id="leads-count-badge" style="font-size:10px;font-weight:400;color:var(--t3);margin-left:6px"></span></h3><button class="ba" onclick="openMod('m-lead');resetMod('lead')">+ Nuevo Lead</button></div>
+        <div class="th2"><h3>Leads <span id="leads-count-badge" style="font-size:10px;font-weight:400;color:var(--t3);margin-left:6px"></span></h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="crm-btn2" onclick="crmAbrirFases()" title="Cambia el nombre y el orden de las fases de tus leads">⚙ Fases</button><button class="crm-btn2" onclick="crmDescargarLeads()" title="Descarga los leads que ves (con los filtros aplicados) para abrirlos en Excel o Google Sheets">⬇ Descargar CSV</button><button class="ba" onclick="openMod('m-lead');resetMod('lead')">+ Nuevo Lead</button></div></div>
         <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px">
           <div style="display:flex;align-items:center;gap:8px;background:var(--d3);border:1px solid var(--br);border-radius:10px;padding:8px 12px">
             <span style="color:var(--t3);font-size:14px;flex-shrink:0">🔍</span>
@@ -1907,9 +1907,9 @@ function renderOps(){
   const cA=KPI.clientes.filter(c=>c.activo==='Si').length;
   const leads=filterP(KPI.leads,'fecha');
   const la=leads.filter(l=>l.agendo==='Si').length;
-  const EN_PROCESO=['Fase 1','Fase 2','Fase 3','Fase 4','Fase 5','Fase 6','Post-agenda','Vio VSL post-agenda','En seguimiento','VSL enviado','Seguimiento post-VSL','Agenda enviada','Primer mensaje enviado','Aporte de valor hecho'];
+  const EN_PROCESO=[...(typeof crmFasesProceso==='function'?crmFasesProceso():[]),'Fase 1','Fase 2','Fase 3','Fase 4','Fase 5','Fase 6','Post-agenda','Vio VSL post-agenda','En seguimiento','VSL enviado','Seguimiento post-VSL','Agenda enviada','Primer mensaje enviado','Aporte de valor hecho'];
   const ls=leads.filter(l=>EN_PROCESO.includes(l.estado)).length;
-  const llm=leads.filter(l=>l.estado==='Lead Magnet').length;
+  const llm=leads.filter(l=>(typeof crmFasesLM==='function'?crmFasesLM():['Lead Magnet']).includes(l.estado)).length;
   const lp=leads.filter(l=>l.estado==='Perdido').length;
   const pL=leads.length?Math.round(la/leads.length*100):0;
   const ag=filterP(KPI.agendas,'fecha');
@@ -4653,6 +4653,170 @@ renderMallaTabla=function(){
   m25Lista();
 };
 document.addEventListener('input',e=>{if(e.target?.closest?.('.m25'))m25Lista();});
+</script>
+<style>
+.fz-help{font-size:12px;color:var(--t2);line-height:1.5;margin-bottom:12px}
+.fz-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--br)}
+.fz-fija{opacity:.85;padding:10px 4px}
+.fz-lock{width:52px;text-align:center;font-size:13px}
+.fz-nm{flex:1;font-size:13px;font-weight:600;color:var(--tx)}
+.fz-n{font-size:11px;color:var(--t3);white-space:nowrap;min-width:64px;text-align:right}
+.fz-in{flex:1;background:var(--d3);border:1px solid var(--br);border-radius:10px;padding:9px 11px;color:var(--tx);font:500 14px var(--font);outline:none;min-width:0}
+.fz-in:focus{border-color:var(--gold)}
+.fz-ord{display:flex;flex-direction:column;gap:2px;width:52px;align-items:center}
+.fz-ord button,.fz-del{background:none;border:1px solid var(--br);color:var(--t2);border-radius:6px;cursor:pointer;font-size:10px;width:30px;height:18px;line-height:1}
+.fz-ord button:disabled{opacity:.3;cursor:default}
+.fz-del{height:30px;font-size:12px;color:#e24b4a}
+.fz-pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+<script>
+
+// ═══════════════════════════════════════════════════════════════════════
+//  CRM: fases de leads personalizables + descargar leads en CSV
+//  Las fases se guardan en crm_config.fases_leads (por negocio).
+//  No borra leads: renombrar una fase solo cambia el nombre en los leads
+//  que estaban en ella; quitar una fase deja a sus leads donde estaban.
+// ═══════════════════════════════════════════════════════════════════════
+const CRM_FASES_FIJAS_INI=['Nuevo'];
+const CRM_FASES_FIJAS_FIN=['Agendado','Perdido'];
+const CRM_FASES_DEFAULT=CRM_ESTADOS.filter(e=>!CRM_FASES_FIJAS_INI.includes(e)&&!CRM_FASES_FIJAS_FIN.includes(e));
+function crmFasesEditables(){
+  const f=window.CRMCFG?.fases_leads;
+  return Array.isArray(f)&&f.length?f.filter(x=>typeof x==='string'&&x.trim()):[...CRM_FASES_DEFAULT];
+}
+// Para los KPI: qué cuenta como "en proceso" y como "lead magnet"
+function crmFasesProceso(){return crmFasesEditables().filter(f=>!/lead\s*magnet/i.test(f));}
+function crmFasesLM(){const l=crmFasesEditables().filter(f=>/lead\s*magnet/i.test(f));return l.length?l:['Lead Magnet'];}
+function crmAplicarFases(){
+  const lista=[...CRM_FASES_FIJAS_INI,...crmFasesEditables(),...CRM_FASES_FIJAS_FIN];
+  CRM_ESTADOS.splice(0,CRM_ESTADOS.length,...lista);
+  crmFasesSelects();
+}
+// Rellena los desplegables de estado (filtro de leads y ficha del lead) con las fases del negocio
+// + cualquier estado que ya tengan los leads, para no perder ninguno al editar.
+function crmFasesSelects(){
+  const usados=[...new Set((KPI.leads||[]).map(l=>l.estado).filter(e=>e&&!CRM_ESTADOS.includes(e)))];
+  const todas=[...CRM_ESTADOS,...usados];
+  const f=document.getElementById('leads-filter-estado');
+  if(f){const v=f.value;f.innerHTML='<option value="">Todos los estados</option>'+todas.map(e=>`<option>${esc(e)}</option>`).join('');f.value=todas.includes(v)?v:'';}
+  const s=document.getElementById('l-est');
+  if(s){const v=s.value;s.innerHTML=todas.map(e=>`<option>${esc(e)}</option>`).join('');if(v&&todas.includes(v))s.value=v;}
+}
+const _crmFasesLoadBase=crmLoadExtra;
+crmLoadExtra=async function(){await _crmFasesLoadBase();crmAplicarFases();};
+const _crmFasesOpenEdit=openEdit;
+openEdit=function(type,id){if(type==='leads')crmFasesSelects();return _crmFasesOpenEdit.apply(this,arguments);};
+const _crmFasesReset=resetMod;
+resetMod=function(t){if(t==='lead')crmFasesSelects();return _crmFasesReset.apply(this,arguments);};
+
+// ─── Editor de fases ──────────────────────────────────────────────────
+let crmFasesEd=[];
+function crmAbrirFases(){
+  crmFasesEd=crmFasesEditables().map(n=>({nombre:n,orig:n}));
+  let ov=document.getElementById('m-fases');
+  if(!ov){ov=document.createElement('div');ov.className='ov';ov.id='m-fases';document.body.appendChild(ov);}
+  crmFasesRender();openMod('m-fases');
+}
+function crmFasesCuenta(n){return(KPI.leads||[]).filter(l=>(l.estado||'Nuevo')===n).length;}
+function crmFasesRender(){
+  const ov=document.getElementById('m-fases');if(!ov)return;
+  const fija=n=>`<div class="fz-row fz-fija"><span class="fz-lock" title="Fase fija: el portal la usa para agendas y métricas">🔒</span><span class="fz-nm">${esc(n)}</span><span class="fz-n">${crmFasesCuenta(n)} leads</span></div>`;
+  ov.innerHTML=`<div class="modal" style="max-width:560px"><div class="mh"><h3>Fases de tus leads</h3><button class="mc" onclick="closeM('m-fases')">✕</button></div><div class="mb">
+    <div class="fz-help">Ponle a cada fase el nombre que usas en tu proceso de venta. Puedes renombrarlas, ordenarlas, agregar o quitar. <b>Ningún lead se borra.</b></div>
+    ${CRM_FASES_FIJAS_INI.map(fija).join('')}
+    ${crmFasesEd.map((f,i)=>`<div class="fz-row">
+      <div class="fz-ord"><button type="button" aria-label="Subir" onclick="crmFasesMover(${i},-1)" ${i===0?'disabled':''}>▲</button><button type="button" aria-label="Bajar" onclick="crmFasesMover(${i},1)" ${i===crmFasesEd.length-1?'disabled':''}>▼</button></div>
+      <input class="fz-in" value="${esc(f.nombre)}" maxlength="40" oninput="crmFasesEd[${i}].nombre=this.value" placeholder="Nombre de la fase">
+      <span class="fz-n">${f.orig?crmFasesCuenta(f.orig)+' leads':'nueva'}</span>
+      <button type="button" class="fz-del" aria-label="Quitar fase" onclick="crmFasesQuitar(${i})">✕</button>
+    </div>`).join('')}
+    <button type="button" class="crm-btn2" style="margin:6px 0 10px" onclick="crmFasesEd.push({nombre:'',orig:null});crmFasesRender();setTimeout(()=>{const x=document.querySelectorAll('#m-fases .fz-in');x[x.length-1]?.focus();},30)">+ Agregar fase</button>
+    ${CRM_FASES_FIJAS_FIN.map(fija).join('')}
+    <div class="fz-pie"><button type="button" class="crm-btn2" onclick="if(confirm('¿Volver a las fases originales (Lead Magnet, Fase 1…6, Post-agenda…)? Los leads no se borran.')){crmFasesEd=CRM_FASES_DEFAULT.map(n=>({nombre:n,orig:crmFasesEditables().includes(n)?n:null}));crmFasesRender();}">Restaurar originales</button>
+    <button type="button" class="crm-btn" onclick="crmFasesGuardar(this)">Guardar fases</button></div>
+  </div></div>`;
+}
+function crmFasesMover(i,d){const j=i+d;if(j<0||j>=crmFasesEd.length)return;[crmFasesEd[i],crmFasesEd[j]]=[crmFasesEd[j],crmFasesEd[i]];crmFasesRender();}
+function crmFasesQuitar(i){
+  const f=crmFasesEd[i];const n=f.orig?crmFasesCuenta(f.orig):0;
+  if(n&&!confirm(`"${f.orig}" tiene ${n} lead${n>1?'s':''}. Si quitas la fase, esos leads NO se borran: quedan con ese estado y aparecen en una columna aparte del pipeline hasta que los muevas. ¿Quitarla?`))return;
+  crmFasesEd.splice(i,1);crmFasesRender();
+}
+async function crmFasesGuardar(btn){
+  const fijas=[...CRM_FASES_FIJAS_INI,...CRM_FASES_FIJAS_FIN].map(x=>x.toLowerCase());
+  const ed=crmFasesEd.map(f=>({...f,nombre:f.nombre.trim().replace(/\s+/g,' ')})).filter(f=>f.nombre);
+  const vistos=new Set();
+  for(const f of ed){
+    const k=f.nombre.toLowerCase();
+    if(fijas.includes(k)){showToast(`"${f.nombre}" ya existe como fase fija`);return;}
+    if(vistos.has(k)){showToast(`La fase "${f.nombre}" está repetida`);return;}
+    vistos.add(k);
+  }
+  if(!ed.length){showToast('Deja al menos una fase');return;}
+  const renombres=ed.filter(f=>f.orig&&f.orig!==f.nombre&&crmFasesCuenta(f.orig));
+  if(renombres.length&&!confirm('Vas a renombrar:\n'+renombres.map(f=>`· "${f.orig}" → "${f.nombre}" (${crmFasesCuenta(f.orig)} leads)`).join('\n')+'\n\nEsos leads pasarán al nuevo nombre. ¿Seguir?'))return;
+  if(btn){btn.disabled=true;btn.textContent='Guardando…';}
+  try{
+    const fases=ed.map(f=>f.nombre);
+    const{error}=await sb.from('crm_config').upsert({user_id:portalClientId,negocio:crmNeg(),fases_leads:fases,updated_at:new Date().toISOString()},{onConflict:'user_id,negocio'});
+    if(error)throw error;
+    for(const f of renombres){
+      let q=sb.from('leads').update({estado:f.nombre}).eq('user_id',portalClientId).eq('estado',f.orig);
+      q=negQ(q);
+      const r=await q;if(r.error)throw r.error;
+      (KPI.leads||[]).forEach(l=>{if(l.estado===f.orig)l.estado=f.nombre;});
+    }
+    window.CRMCFG={...(window.CRMCFG||{}),fases_leads:fases};
+    crmAplicarFases();closeM('m-fases');
+    if(typeof filterLeadsTable==='function'&&document.getElementById('tbl-leads'))filterLeadsTable();
+    if(crmActiveSec()==='ksec-pipeline-m')crmRenderPipeline();
+    showToast('✓ Fases guardadas');
+  }catch(e){
+    showToast(/fases_leads/.test(e.message||'')?'Falta activar las fases personalizadas en la base de datos':'No se pudo guardar: '+(e.message||'error'));
+    if(btn){btn.disabled=false;btn.textContent='Guardar fases';}
+  }
+}
+// Botón en el pipeline
+const _crmFasesPipe=crmRenderPipeline;
+crmRenderPipeline=function(){
+  _crmFasesPipe.apply(this,arguments);
+  const h=document.querySelector('#crm-pipeline .crm-head');
+  if(h&&!h.querySelector('.fz-open')){const b=document.createElement('button');b.className='crm-btn2 fz-open';b.textContent='⚙ Personalizar fases';b.onclick=crmAbrirFases;h.lastElementChild.before(b);}
+};
+
+// ─── Descargar leads en CSV (abre en Excel / Google Sheets) ────────────
+function crmLeadsFiltrados(){
+  const q=(document.getElementById('leads-search')?.value||'').toLowerCase().trim();
+  const g=id=>document.getElementById(id)?.value||'';
+  const est=g('leads-filter-estado'),fue=g('leads-filter-fuente'),seg=g('leads-filter-seg'),src=g('leads-filter-source');
+  return(KPI.leads||[]).filter(l=>{
+    if(q&&![l.nombre,l.ig,l.email,l.telefono,(l.etiquetas||[]).join(' '),l.responsable].join(' ').toLowerCase().includes(q))return false;
+    if(est&&l.estado!==est)return false;
+    if(src&&(l.source||'manual')!==src)return false;
+    if(fue&&l.fuente!==fue)return false;
+    const sl=Number(l.seguimientos||0)===0?'Sin seguimiento':`${l.seguimientos} seguimiento${Number(l.seguimientos)>1?'s':''}`;
+    if(seg&&sl!==seg)return false;
+    return true;
+  }).sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
+}
+function crmCsvCelda(v){
+  let s=v==null?'':Array.isArray(v)?v.join(', '):String(v);
+  if(/^[=@]/.test(s)||(/^[+\-]/.test(s)&&/[^\d\s+\-()]/.test(s)))s="'"+s; // evita fórmulas
+  return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function crmDescargarLeads(){
+  const filas=crmLeadsFiltrados();
+  if(!filas.length){showToast('No hay leads para descargar con estos filtros');return;}
+  const ent={manual:'Manual',manychat:'ManyChat',calendly:'Calendly',calcom:'Cal.com'};
+  const cols=[['Nombre','nombre'],['Instagram',l=>String(l.ig||'').replace(/^@+/,'')],['Email','email'],['Teléfono','telefono'],['Fecha','fecha'],['Estado / fase','estado'],['Fuente','fuente'],['Etiquetas','etiquetas'],['Responsable','responsable'],['Seguimientos','seguimientos'],['Próximo seguimiento','proximo_seguimiento'],['Agendó','agendo'],['Última acción','ultima_accion'],['Notas','notas'],['Entró por',l=>ent[l.source||'manual']||l.source]];
+  const lineas=[cols.map(c=>c[0]).join(';'),...filas.map(l=>cols.map(([,k])=>crmCsvCelda(typeof k==='function'?k(l):l[k])).join(';'))];
+  const blob=new Blob(['﻿'+lineas.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const d=new Date(),hoy=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const nombre=`leads-${(crmNeg()||'portal').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'portal'}-${hoy}.csv`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+  showToast(`✓ Descargados ${filas.length} leads`);
+}
 </script>
 </body>
 </html>
